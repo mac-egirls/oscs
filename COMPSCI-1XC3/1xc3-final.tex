@@ -1,0 +1,536 @@
+% IF YOU CAN SEE THIS GO CONTRIBUTE >:(
+
+\documentclass[letterpaper, 8pt]{extarticle}
+\usepackage{multicol}
+\usepackage[landscape]{geometry}
+\usepackage{booktabs}
+\usepackage{tabulary}
+\usepackage{listings}
+
+% set minimum safe zones for printing
+\geometry{top=.5in,left=.5in,right=.5in,bottom=.5in}
+
+\pagestyle{empty}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{0mm}%
+                                {-1ex plus -.5ex minus -.2ex}%
+                                {0.5ex plus .2ex}%x
+                                {\normalfont\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0mm}%
+                                {-1explus -.5ex minus -.2ex}%
+                                {0.5ex plus .2ex}%
+                                {\normalfont\normalsize\bfseries}}
+\renewcommand{\subsubsection}{\@startsection{subsubsection}{3}{0mm}%
+                                {-1ex plus -.5ex minus -.2ex}%
+                                {1ex plus .2ex}%
+                                {\normalfont\small\bfseries}}
+\makeatother
+\setcounter{secnumdepth}{0}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt plus 0.5ex}
+
+% straight double quotes in listings (cmtt has the glyph, but OT1 doesn't name it)
+\DeclareTextCommand{\textquotedbl}{OT1}{\char34 }
+
+\lstset{
+    basicstyle = \footnotesize\ttfamily,
+    aboveskip = 3pt,
+    belowskip = 3pt,
+    columns = fullflexible,
+    keepspaces = true,
+    showstringspaces = false,
+    upquote = true,
+    breaklines = true
+}
+
+\title{1XC3}
+
+\begin{document}
+
+\raggedright
+\footnotesize
+
+\begin{center}
+    {\textbf{1XC3 Final - OSCS Edition}} \\
+\end{center}
+\begin{multicols*}{3}
+\raggedcolumns
+\setlength{\premulticols}{1pt}
+\setlength{\postmulticols}{1pt}
+\setlength{\multicolsep}{1pt}
+\setlength{\columnsep}{2pt}
+
+\section{C}
+\subsection{Data Types}
+\begin{tabulary}{\linewidth}{@{}LLL@{}}
+\toprule
+C Basic Data Types & Size (bytes) & Range \\
+\midrule
+char & 1 & -128 to 127 \\
+short & 2 & -32,768 to 32,767 \\
+int & 4 & -2,147,483,648 to 2,147,483,647 \\
+long & 4 or 8 & (int on 32-bit, ll on 64-bit) \\
+long long & 8 & -9,223,372,036,854,775,808 to 9,223,372,036,854,775,807 \\
+float & 4 & 3.4e$\pm$38 \\
+double & 8 & 1.7e$\pm$308 \\
+\bottomrule
+\end{tabulary}
+
+\subsection{Common Functions}
+\subsubsection{Printing}
+\begin{lstlisting}
+#include <stdio.h>
+int printf ( const char * format, ... );
+\end{lstlisting}
+{
+\tymin=35pt
+\begin{tabulary}{\linewidth}{@{}LLL@{}} \toprule
+    specifier & Output & Example \\ \midrule
+    d / i & Signed decimal integer & 392 \\
+    u & Unsigned decimal integer & 7235 \\
+    f & Decimal floating point, lowercase \\
+    F & Decimal floating point, uppercase \\
+    e & Scientific notation, lowercase \\
+    E & Scientific notation, uppercase \\
+    g & use the shortest representation, lower \\
+    G & use the shortest representation, upper \\
+    c & character \\
+    s & string of characters \\
+    p & pointer address \\
+    \midrule[\heavyrulewidth]
+    flags & description \\ \midrule
+    - & left justify \\
+    + & force +/- sign, even for positive numbers \\
+    (space) & pads +/- with space \\
+    \# & octal/hex, insert a prefix, floats, force decimal point \\
+    0 & left-pad with zeroes instead of spaces \\
+    \midrule[\heavyrulewidth]
+    width & description \\ \midrule
+    (number) & minimum number of characters to be printed \\
+    {*} & width specified as an integer val in front of the arg \\
+    \midrule[\heavyrulewidth]
+    .precision & description \\ \midrule
+    .number & for integer specifiers, minimum number of digits to be written. \\
+    & for floats, number of digits after the decimal point. \\
+    & for g, max number of significant digits to be printed. \\
+    & for s, max number of chars to be printed. \\
+    .* & The precision is not specified in the format string, but as an additional integer value argument preceding the argument that has to be formatted. \\
+    \bottomrule
+\end{tabulary}
+}
+
+\subsubsection{Reading from Console}
+\textbf{scanf}
+\begin{lstlisting}
+scanf("%d", &i);
+\end{lstlisting}
+\textbf{getchar Loop}
+\begin{lstlisting}
+while ((input = getchar()) != '\n') buffer[i++] = input;
+buffer[i] = '\0';
+\end{lstlisting}
+
+\subsubsection{Looping}
+\textbf{While Loop} \\
+Executes the validity check on first run, and on every consecutive run.
+Will run 0 or more times.
+
+\textbf{Do-While Loop} \\
+\begin{lstlisting}
+do {
+    // body of loop
+} while (condition);
+\end{lstlisting}
+Executes the validity check \textit{after} the first run, and on every consecutive run.
+Will run 1 or more times.
+
+\subsubsection{Custom Functions}
+\begin{lstlisting}
+<type> <fn_name>(<type> <var_name>, ...);
+
+...
+
+<type> <fn_name>(<type> <var_name>, ...) {
+    return 0;
+}
+\end{lstlisting}
+
+\subsubsection{Constants}
+\begin{lstlisting}
+#define CONSTANT_NAME value
+// this is a compiler directive so
+// the compiler preprocesses it into a hardcoded value
+
+const type var_name;
+// read-only, scoped variable
+\end{lstlisting}
+
+\subsection{Libraries}
+\begin{lstlisting}
+#include <lib.h> // angle brackets generally used for system libraries
+#include "lib.h" // quotes generally used for local libraries
+\end{lstlisting}
+
+\subsection{Arrays}
+Arrays are a list of items, accessed using []. aka square brackets.
+Arrays are effectively pass-by-reference (a pointer to the first element is passed)
+
+\subsection{Strings}
+Strings are arrays of characters, terminated by a null-character '\textbackslash 0'
+
+\subsubsection{String Library}
+\begin{lstlisting}
+#include <string.h>
+// Key functions
+
+// returns length of string
+size_t strlen(const char *str)
+
+// compares two strings
+// 0 if strings are both the same
+// <0 if first char that doesn't match is lower in s1 than s2
+// >0 if first char that doesn't match is higher in s1 than s2
+int strcmp(const char *s1, const char *s2)
+
+// copies string from src to dest
+// returns a pointer to the destination string
+char* strcpy(char *dest, const char *src)
+
+// finds first occurrence of the string needle in the string haystack
+// returns a pointer
+char* strstr(const char *haystack, const char *needle)
+
+\end{lstlisting}
+
+\subsubsection{ctype Library}
+\begin{lstlisting}
+#include <ctype.h>
+
+isalpha(c);
+isdigit(c);
+isupper(c);
+islower(c);
+tolower(c);
+toupper(c);
+\end{lstlisting}
+
+\subsection{2D Arrays}
+You know this already. \\
+All dimensions except the first must be specified, eg \texttt{int a[][3]} (rows are stored contiguously, so the row length is needed to find an element)
+
+\subsection{Pointers}
+Dereferencing: Use the star operator to access the value in the variable at the memory address stored in the pointer
+
+Getting memory address: Ampersand operator gets the memory address
+
+Arrays can often be treated as pointers, known as \textbf{decaying} to a pointer
+
+An array variable points to the memory address of the first element in the array.
+Thus, we can also use pointer addition to access array elements:
+\begin{lstlisting}
+*a = 1;
+*(a+1) = 2;
+*(a+2) = 3;
+\end{lstlisting}
+
+\subsubsection{Dynamic Memory Allocation}
+\begin{lstlisting}
+// can be used to allocate a certain number of bytes to a variable
+malloc(number_of_bytes);
+
+// eg
+int *dynamic_array = malloc(array_length * sizeof(int));
+
+// malloc'd data is stored on the heap,
+// while non-dynamic data is stored on the stack
+
+// alternatively clear the data to all zeroes before using it
+int *dynamic_array_2 = calloc(array_length, sizeof(int));
+
+// set default value of memory
+memset(pointer, value, memory_size);
+
+// increase/decrease size of memory used (may move the data!)
+pointer = realloc(pointer, new_size);
+
+// remember to free data when you're done:
+free(dynamic_array);
+\end{lstlisting}
+
+\subsection{Typecasting}
+\begin{lstlisting}
+(newtype) existing_value
+// not strictly required in C (another reason why C++ is superior)
+\end{lstlisting}
+
+\subsection{Structures}
+\subsubsection{typedef}
+\begin{lstlisting}
+// usage
+typedef <oldtype> <newtype>;
+
+<newtype> variable = asdfjkl;
+\end{lstlisting}
+
+\subsubsection{struct}
+\begin{lstlisting}
+struct struct_name {
+    type member_var1;
+    type member_var2;
+};
+
+struct struct_name a = {
+    .member_var1 = foo,
+    .member_var2 = bar
+};
+
+// using typedef as well
+typedef struct other_struct {
+// dropping "other_struct" to make it anonymous also works
+    ...
+} type_name;
+
+// pointers to structs
+current->value // does the same thing as
+(*current).value
+\end{lstlisting}
+
+\subsection{C Compilation}
+\begin{lstlisting}
+# when compiling, pass library files to the compiler as well
+
+# object files
+# helps reduce unneeded compilation in larger projects
+gcc -c add.c # produces add.o
+\end{lstlisting}
+
+\section{Bash Scripting}
+\subsection{Common Bash Commands}
+\begin{tabulary}{\linewidth}{@{}LL@{}} \toprule
+Command & Description \\ \midrule
+cat & outputs content of the file \\
+cd & change the working directory \\
+cp & copy a file \\
+ls & list directory contents \\
+man & show a command's man page \\
+mkdir & make a directory \\
+mv & move a file \\
+ps & lists all processes \\
+pwd & print working directory \\
+rm & remove a file \\
+rmdir & removes a directory if it is empty \\
+grep & searches file contents \\
+more & displays content one page at a time (used for interactive viewing) \\
+sort & sorts the lines of a file and outputs the results \\
+uniq & removes adjacent duplicate lines (sort first!) \\
+sed & replace occurrences of text \\
+\bottomrule
+\end{tabulary}
+
+\subsubsection{Common Flags}
+\begin{lstlisting}
+-i # run in interactive (prompt user if unsure)
+-a # "all", for outputting usually output more data
+-h # built-in help
+\end{lstlisting}
+
+\begin{lstlisting}
+uname # gets info about system
+# -a flag
+# os name
+# network hostname
+# os release, version
+# machine, processor, hardware platform
+uname -a
+
+apropos # searches man pages for given search term arguments
+
+ls # lists directory contents
+ls -a # show hidden files
+ls -l # output in more detailed format
+ls -lS # sort by file size, descending order
+ls -lrt # sort by modification time, oldest-first order
+
+# find and replace, outputting to stdout
+sed 's/foo/bar/' input.txt # you know this from fast discord edit
+\end{lstlisting}
+
+\subsection{Shell Scripts}
+\begin{lstlisting}
+#!/bin/bash
+
+# this is a comment
+
+# set var name to value (no spaces allowed)
+name=value
+
+# output value of name (vars are accessed with $)
+echo $name
+
+# single quotes preserve the input
+# double quotes allow for substitutions
+
+# spaces denote argument application
+
+# command-line arguments
+$0 # shell script name
+$1 # first argument
+$2 # second argument (etc.)
+$# # number of command-line arguments
+
+# loops
+for i in $(command)
+do
+  # something, access w/ $i
+done
+
+$(command) # run the command and put output here
+`command` # does the same as above
+# generally the former is preferred
+
+# traditional for loop
+for (( c=1; c<=10; c++ ))
+do
+  echo "$c"
+done
+
+# conditionals
+
+# if statements
+if cmd; then
+  # command(s)
+fi
+
+if cmd
+then
+  # cmds
+elif cmd
+then
+  # cmds
+else
+  # cmds
+fi
+
+# more conditionals
+# need to wrap these in [[ ]] (add spaces)
+# numbers
+num1 -eq num2
+num1 -ne num2
+num1 -lt num2
+num1 -le num2
+num1 -gt num2
+num1 -ge num2
+
+# str file and bool ops
+str1 = str2
+str1 != str2
+-r file # file exists and is readable
+-w file # file exists and is writable
+-d file # file is directory
+-f file # is a regular file
+-s file # is a file of size > 0
+expr1 && expr2 # both are true (-a inside [ ])
+expr1 || expr2 # either is true (-o inside [ ])
+! expr1 # expr1 is not true
+
+# env vars
+export VARIABLE_NAME=NEW_VALUE
+
+# pipes
+# pipe the stdout of cmd1
+# into the stdin of cmd2
+command1 | command2
+
+# pipe file to stdin
+command < file
+
+# pipe stdout to file, replacing
+command > file_replace
+# pipe output, appending
+command >> file_append
+
+# reading user input to a variable
+read var1
+
+\end{lstlisting}
+
+\subsection{Permissions}
+You know this
+\begin{lstlisting}
+chmod <ugo><+-><rwx>
+\end{lstlisting}
+
+\subsection{Regex}
+\begin{tabulary}{\linewidth}{@{}LL@{}}\toprule
+    Syntax & Meaning \\ \midrule
+    . & Any single character \\
+    {[abc]} & Any of these characters, equivalent to (a$\vert$b$\vert$c) \\
+    {[a-z]} & Any character in this range \\
+    {[\textasciicircum abc]} & None of these characters \\
+    {[\textasciicircum a-z]} & Not a character in this range \\
+    $\vert$ & Or \\
+    \textasciicircum  & Starts With \\
+    \$ & Ends with \\
+    $?$ & Zero or one times (greedy) \\
+    $??$ & Zero or one times (lazy) \\
+    {*} & Zero or more times (greedy) \\
+    {*}$?$ & Zero or more times (lazy) \\
+    + & One or more times (greedy) \\
+    +$?$ & One or more times (lazy) \\
+    \{n\} & n times exactly \\
+    \{n,m\} & from n to m times \\
+    \{n,\} & at least n times \\
+    () & Group \\
+    ($?$:) & Passive group \\
+    \textbackslash & Escape \\
+    \textbackslash s & White space \\
+    \textbackslash S & Non-white space \\
+    \textbackslash d & Digit character \\
+    \textbackslash D & Non-digit character \\
+    \textbackslash w & Word \\
+    \textbackslash W & Non-word (eg punctuation, spaces) \\
+    \bottomrule
+\end{tabulary}
+
+\section{Data Structures}
+
+\subsection{Linked Lists}
+Each element contains data and a pointer to the next node.
+The last element points to nothing (NULL in C)
+\begin{lstlisting}
+typedef struct node {
+    int value;
+    struct node *next;
+} Node;
+\end{lstlisting}
+Faster insertion and deletion time at the cost of slower random access.
+
+\subsection{Binary Search Trees}
+Terminology:
+\begin{tabulary}{\linewidth}{@{}LL@{}}\toprule
+    Term & Meaning \\ \midrule
+    Nodes & Elements of a tree \\
+    Edge & Connection between nodes \\
+    Leaf Node & Node on the very edge of a tree \\
+    Height & Number of edges on the \textbf{longest} path from a node to a leaf node, leaf node has height of 0 \\
+    Depth & Number of edges on the path from a node to the root, the root has a depth of 0 \\
+    \bottomrule
+\end{tabulary}
+
+Binary search trees have all keys greater than the node on the right, and all keys less than the node on the left (including nodes on sub-trees!)
+
+\subsubsection{Traversing BST}
+Check current node, does it match?
+If desired node less than current node, traverse left.
+If desired node greater than current node, traverse right.
+
+\subsubsection{Insertion into BST}
+Traverse existing tree using key values to identify the correct location.
+If current node is greater than the new key, traverse left.
+If the current node key is less than the new key, traverse right.
+If current node equal to new key, do nothing (no duplicates).
+When we reach a NULL value, make new node.
+
+\end{multicols*}
+
+\end{document}

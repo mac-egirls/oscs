@@ -46,10 +46,6 @@ I've moved the repo over to Git to help reduce this issue.
 This also helps reduce the project's dependence on a single platform,
 and lets contributors use whatever editor they want.
 
-### Where's the sheets for year 1?
-I used separate Overleaf documents for courses in 1st year, so they haven't been added to the repo.
-If you'd really want to see them here, bug me on Discord.
-
 ### I worked on this when it was still on Overleaf. Why is my contribution not credited?
 Sadly, Overleaf's sync process doesn't transfer over contributor details.
 (I'm as dissapointed as you, I literally couldn't have done this without the community)
