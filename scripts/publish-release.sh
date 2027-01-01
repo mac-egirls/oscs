@@ -12,7 +12,17 @@ if ! gh release view latest > /dev/null 2>&1; then
   gh release create latest --target "$sha" --title "Latest Build" --notes "$notes" --prerelease
 fi
 
-gh release upload latest "$@" --clobber
+# Only upload files whose contents differ from what is already published.
+published=$(gh release view latest --json assets --jq '.assets[] | select(.state == "uploaded") | "\(.digest) \(.name)"')
+changed=()
+for file in "$@"; do
+  digest="sha256:$(sha256sum "$file" | cut -d' ' -f1)"
+  grep -qxF "$digest $(basename "$file")" <<< "$published" || changed+=("$file")
+done
+echo "${#changed[@]} of $# files changed"
+if [ ${#changed[@]} -gt 0 ]; then
+  gh release upload latest "${changed[@]}" --clobber
+fi
 
 # Drop assets for sheets that were renamed or removed.
 assets=$(gh release view latest --json assets --jq '.assets[].name')
