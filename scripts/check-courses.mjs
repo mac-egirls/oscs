@@ -27,8 +27,11 @@ const errors = [
     .map((c) => `${c.dir} has no matching department in site/src/data/courses.ts`),
 ];
 
-// Release assets share one flat namespace.
+// Release assets share one flat namespace, and GitHub renames ones with special characters.
 const names = onDisk.map((f) => f.split("/")[1]);
+for (const name of names.filter((n) => !/^[\w-]+\.tex$/.test(n))) {
+  errors.push(`${name}: use only letters, digits, - and _ in filenames`);
+}
 for (const name of new Set(names.filter((n, i) => names.indexOf(n) !== i))) {
   errors.push(`${name} exists in more than one course; filenames must be unique`);
 }

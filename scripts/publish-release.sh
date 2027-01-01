@@ -8,9 +8,7 @@ shift
 [ $# -gt 0 ] || { echo "No files to publish" >&2; exit 1; }
 
 notes="Built from $sha"
-if gh release view latest > /dev/null 2>&1; then
-  gh release edit latest --title "Latest Build" --notes "$notes" --prerelease
-else
+if ! gh release view latest > /dev/null 2>&1; then
   gh release create latest --target "$sha" --title "Latest Build" --notes "$notes" --prerelease
 fi
 
@@ -26,5 +24,9 @@ while read -r asset; do
   gh release delete-asset latest "$asset" --yes
 done <<< "$assets"
 
-# Last, so a problem moving the tag can't block the downloads.
-gh api -X PATCH "repos/$GH_REPO/git/refs/tags/latest" -f sha="$sha" -F force=true > /dev/null
+gh release edit latest --title "Latest Build" --notes "$notes" --prerelease
+
+# GitHub may refuse this for GITHUB_TOKEN when workflow files changed since the old tag.
+# The downloads and notes are already correct, so only warn.
+gh api -X PATCH "repos/$GH_REPO/git/refs/tags/latest" -f sha="$sha" -F force=true > /dev/null \
+  || echo "::warning::Could not move the 'latest' tag to $sha"

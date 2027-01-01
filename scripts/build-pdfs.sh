@@ -35,5 +35,5 @@ mkdir -p "$OUT"
 
 jobs=$(nproc 2>/dev/null || sysctl -n hw.ncpu)
 find . -mindepth 2 -maxdepth 2 -name '*.tex' -not -path './template/*' -print0 \
-  | xargs -0 -n 1 -P "$jobs" bash -c 'build_one "$1"' _ \
+  | xargs -0 -n 1 -P "$jobs" bash -euo pipefail -c 'build_one "$1"' _ \
   || { echo "Some cheat sheets failed to compile." >&2; exit 1; }
