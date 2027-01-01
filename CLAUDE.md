@@ -28,7 +28,7 @@ cd site && npm run build
 
 **Two independent build outputs:**
 
-1. **PDFs** — each `<COURSE-DIR>/*.tex` is compiled with `latexmk -pdf`. CI uses `zauguin/install-texlive@v4` with `tl_packages` to install TeX Live packages, then releases all PDFs to the `latest` GitHub Release and passes them as an artifact to the site build.
+1. **PDFs** — `scripts/build-pdfs.sh` compiles each `<COURSE-DIR>/*.tex` with `latexmk -pdf` into `site/public/pdfs/`. CI and `dev.sh` both use it. CI installs TeX Live with `zauguin/install-texlive@v4` and the packages in `tl_packages`.
 
 2. **Astro site** — static, deployed to GitHub Pages at `https://mac-egirls.github.io/oscs`. The `base: "/oscs"` in `astro.config.mjs` means all asset and page URLs are prefixed; always use `import.meta.env.BASE_URL` when constructing paths.
 
@@ -38,6 +38,7 @@ PDFs are served at `/pdfs/<course-dir>/<pdf-name>.pdf`. The `dir` field on a `Co
 **Adding a new course or sheet:**
 1. Create a directory at the repo root (e.g. `COMPSCI-3DB3/`) with a `.tex` file
 2. Register it in `site/src/data/courses.ts` — add to `courses` array (and `departments` if new department). The `dir` field must match the directory name; `pdf` is the filename without `.pdf`.
+3. Run `node scripts/check-courses.mjs` (Node 22.18+) — CI fails if the `.tex` files and `courses.ts` disagree.
 
 **Modal viewer** (`site/src/layouts/Layout.astro`):
 A single `<dialog id="pdf-modal">` handles all sheets. Buttons with `data-pdf-url` trigger it. When open, `overflow: hidden` is set on `<body>` and restored via the dialog's `close` event (fires for button, backdrop click, and Escape).
@@ -50,4 +51,5 @@ A single `<dialog id="pdf-modal">` handles all sheets. Buttons with `data-pdf-ur
 | `.devcontainer/Dockerfile` | Builds from `qmcgaw/latexdevcontainer:latest` + `tl_packages` |
 | `template/template.tex` | Reference template for new cheat sheets |
 | `site/src/data/courses.ts` | Single source of truth for all courses and sheets |
-| `.github/workflows/build.yml` | CI: compile LaTeX → release PDFs → build & deploy site |
+| `scripts/` | PDF build, course registry check, and `latest` release publishing |
+| `.github/workflows/build.yml` | CI: PRs build everything; `main` also deploys the site and updates the `latest` release |
