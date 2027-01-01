@@ -77,7 +77,7 @@
     {\scriptsize $\int u v\ dx = u \int v\ dx - \int u' (\int v dx)\ dx$} \\
     $\int u\ dv = uv - \int v\ du$ \\
     $\int f(\dashuline{g(x)}) \dotuline{g'(x) dx} \Rightarrow \int f(\dashuline{u})\ \dotuline{du}$ \\
-    $\int x^n\ dx = \frac{x^{n+1}}{n+1}$ \\
+    $\int x^n\ dx = \frac{x^{n+1}}{n+1}, n \neq -1$ \\
     $\int \sec x\ dx = \ln|\sec x + \tan x|$ \\
     $\int \csc x\ dx = \ln|\csc x - \cot x|$ \\
     $\int \tan x\ dx = \ln|\sec x|$ \\
@@ -201,23 +201,23 @@ Sum of Series: $s_k + \int_{k+1}^\infty f(x) dx \leq s = s_k + R_k \leq s_k + \i
 \subsection{Comparison Tests}
 Use Geometric Series or P-Series.
 \subsubsection{Direct Comparison Test / Series Comparison Test}
-For $\sum_{n=1}^\infty a_n$ \\
-If $a_n \leq b_n$ for large $n$ \& $\sum_{n=1}^\infty b_n$ converges, $\sum_{n=1}^\infty a_n$ converges. \\
+\textbf{Terms must be non-negative} \\
+If $a_n \leq b_n$ for large $n$ \& $\sum_{n=1}^\infty b_n$ converges, $\sum_{n=1}^\infty a_n$ converges. \\[2pt]
 If $a_n \geq b_n$ for large $n$ \& $\sum_{n=1}^\infty b_n$ diverges, $\sum_{n=1}^\infty a_n$ diverges. \\
 
 \subsubsection{Limit Comparison Test}
 \textbf{Both series must be positive for all $n$} \\
-For $\sum_{n=1}^\infty a_n$ and $\sum_{n=1}^\infty b_n$, if $\lim_{n\to\infty} \frac{a_n}{b_n} = C > 0$, either both converge or both diverge.
+For $\sum_{n=1}^\infty a_n$ and $\sum_{n=1}^\infty b_n$, if $\lim_{n\to\infty} \frac{a_n}{b_n} = C$, $0 < C < \infty$, either both converge or both diverge.
 
 \subsection{Alternating Series}
 $\sum_{n=1}^\infty(-1)^n b_n$ or $\sum_{n=1}^\infty(-1)^{n+1} b_n$, $b_n \geq 0$. \\
-$\sum_{k=0}^{\infty}(-1)^kx^k=\frac{1}{1+x}.$
+$\sum_{k=0}^{\infty}(-1)^kx^k=\frac{1}{1+x}, |x| < 1$
 \subsubsection{Alternating Series Test}
 Converges if $\lim_{n \to \infty} b_n = 0$, $\{b_n\}$ is decreasing. \\
 Estimation: $|R_N| = |S-S_N| \leq |b_{N+1}|$.
 
 \subsection{Absolute Convergence}
-Absolutely Convergent: $\sum_{n=1}^\infty |a_n|$ converges \\
+Absolutely Convergent: $\sum_{n=1}^\infty |a_n|$ converges \\[2pt]
 Conditionally Convergent: $\sum_{n=1}^\infty a_n$ converges, but $\sum_{n=1}^\infty |a_n|$ diverges
 
 \subsection{Ratio Test}
@@ -252,7 +252,7 @@ $\lim_{n \to \infty} \left|\frac{a_{n+1}}{a_n}\right| \left|x-a\right| < 1$
 Remember that radius of convergence is half of the interval size! (radius, not diameter!)
 
 \subsubsection{Differentiating and Integrating Power Series}
-$f'(x) = \sum_{n=0}^\infty C_n n(x-a)^{n-1}$ \\
+$f'(x) = \sum_{n=1}^\infty C_n n(x-a)^{n-1}$ \\
 $\int f(x) dx = \left(\sum_{n=0}^\infty \frac{C_n(x-a)^{n+1}}{n+1}\right) + C$ \\
 $R$ stays the same, endpoints may change! Re-check them before using them for interval of convergence!
 
@@ -307,10 +307,10 @@ $\frac{dP}{dt} = kP \Rightarrow P(t) = P_0 e^{kt}$
 \subsubsection{Logistic Growth Model (Population Growth)}
 Limited resources \\[2pt]
 $\frac{dP}{dt} = rP(1-\frac{P}{K})$ ($K$ is carrying capacity) \\[2pt]
-$P<K \Rightarrow$ population is growing, $P>K \Rightarrow$ population is shrinking
+$0<P<K \Rightarrow$ population is growing, $P>K \Rightarrow$ population is shrinking
 
 \subsection{Separable ODEs}
-$\frac{dy}{dx} = f(x) g(y) \Rightarrow \frac{dy}{g(y)} = f(x) dx \Rightarrow \int \frac{1}{g(y)} dy = \int f(x) dx + C$ \\
+$\frac{dy}{dx} = f(x) g(y) \Rightarrow \frac{dy}{g(y)} = f(x) dx \Rightarrow \int \frac{1}{g(y)} dy = \int f(x) dx + C$ (check $g(y) = 0$ separately) \\
 Remember, you can treat differentiating a function wrapping $y(x)$ as chain ruling the function, with the multiply by derivative part replaced by $\odv{y}{x}$
 
 \subsubsection{Orthogonal Trajectories}
@@ -325,10 +325,10 @@ Remember, you can treat differentiating a function wrapping $y(x)$ as chain ruli
 $\frac{ds}{dt} = (\text{rate in}) - (\text{rate out})$
 
 \subsubsection{Newton's Law of Cooling}
-$\frac{dT}{dt} = k(T-T_s)$ (separable ODE)
+$\frac{dT}{dt} = k(T-T_s)$, $k < 0$ (separable ODE)
 
-\subsubsection{Continuously Compounded Interest}
-$A = A_0\left(1+\frac{r}{n}\right)^{nt}$ and $\odv{A}{t} = r A(t)$
+\subsubsection{Compound Interest}
+$A = A_0\left(1+\frac{r}{n}\right)^{nt}$, or continuously ($n \to \infty$), $\odv{A}{t} = r A \Rightarrow A = A_0 e^{rt}$ \\
 Where $r$ is interest rate, $n$ is \# of compounds per year, $r/n$ is compounding rate per period
 
 \subsection{Linear ODEs}
@@ -369,7 +369,7 @@ $\int_c^d 2\pi f(t) \sqrt{[f'(t)]^2 + [g'(t)]^2} dt$
 \subsection{Polar to Cartesian}
 $(r, \theta) \to (x, y) = (r \cos{\theta}, r \sin{\theta})$
 \subsection{Cartesian to Polar}
-$(x, y) \to (r, \theta) = (\pm \sqrt{x^2+y^2}, \arctan(\frac{y}{x}))$
+$r = \sqrt{x^2+y^2}$, $\tan \theta = \frac{y}{x}$ (pick $\theta$ in the same quadrant as $(x, y)$)
 
 \begin{Figure}
     \centering
@@ -386,6 +386,7 @@ $(x, y) \to (r, \theta) = (\pm \sqrt{x^2+y^2}, \arctan(\frac{y}{x}))$
 \begin{Figure}
     \centering
     \includegraphics[width=\linewidth]{common-polar-curves.png}
+    (dimpled lima\c{c}on is $b < a < 2b$)
 \end{Figure}
 
 \section{Multivariable Functions}
@@ -395,7 +396,7 @@ Same idea for functions of 3 variables, but with level surfaces in 3-D
 
 \subsection{Multivariable Limits}
 Formal definition:
-$\lim_{(x,y) \to (a,b)} f(x, y) = L$ if $\forall \epsilon > 0, \exists \delta > 0$ such that if $(x, y) \in \text{dom}\ f$ and $\sqrt{(x-a)^2 + (y-b)^2} < \delta$, then $|f(x, y) - L| < \epsilon$.
+$\lim_{(x,y) \to (a,b)} f(x, y) = L$ if $\forall \epsilon > 0, \exists \delta > 0$ such that if $(x, y) \in \text{dom}\ f$ and $0 < \sqrt{(x-a)^2 + (y-b)^2} < \delta$, then $|f(x, y) - L| < \epsilon$.
 
 Hard to show limit exists, easy to show it doesn't exist. \\
 \subsubsection{Showing a Limit Doesn't Exist}
@@ -454,7 +455,7 @@ For one independent variable:
 For any \textbf{unit} direction $\Vec{u} = (a, b)$: \\
 $\mdif{\Vec{u}}f = \nabla f \cdot \Vec{u}$
 where $\nabla f = (f_x, f_y, \dots)$. \\
-$\mdif{\Vec{u}}f$ can be thought of as the magnitude of the ``slope'' in the direction indicated.
+$\mdif{\Vec{u}}f$ can be thought of as the ``slope'' (signed rate of change) in the direction indicated.
 
 \subsection{Direction and Magnitude of Steepest Ascent}
 (for steepest descent, use $-\nabla f$) \\

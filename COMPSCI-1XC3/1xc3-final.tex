@@ -64,15 +64,15 @@
 \subsection{Data Types}
 \begin{tabulary}{\linewidth}{@{}LLL@{}}
 \toprule
-C Basic Data Types & Size (bytes) & Range \\
+Type (typical) & Size (bytes) & Range \\
 \midrule
 char & 1 & -128 to 127 \\
 short & 2 & -32,768 to 32,767 \\
 int & 4 & -2,147,483,648 to 2,147,483,647 \\
-long & 4 or 8 & (int on 32-bit, ll on 64-bit) \\
+long & 4 or 8 & (int on 32-bit and Windows, ll on 64-bit Unix) \\
 long long & 8 & -9,223,372,036,854,775,808 to 9,223,372,036,854,775,807 \\
-float & 4 & 3.4e$\pm$38 \\
-double & 8 & 1.7e$\pm$308 \\
+float & 4 & $\pm$3.4e38 \\
+double & 8 & $\pm$1.8e308 \\
 \bottomrule
 \end{tabulary}
 
@@ -92,8 +92,8 @@ int printf ( const char * format, ... );
     F & Decimal floating point, uppercase \\
     e & Scientific notation, lowercase \\
     E & Scientific notation, uppercase \\
-    g & use the shortest representation, lower \\
-    G & use the shortest representation, upper \\
+    g & \%e or \%f depending on exponent, lower \\
+    G & \%E or \%F depending on exponent, upper \\
     c & character \\
     s & string of characters \\
     p & pointer address \\
@@ -101,7 +101,7 @@ int printf ( const char * format, ... );
     flags & description \\ \midrule
     - & left justify \\
     + & force +/- sign, even for positive numbers \\
-    (space) & pads +/- with space \\
+    (space) & leading space if there is no sign \\
     \# & octal/hex, insert a prefix, floats, force decimal point \\
     0 & left-pad with zeroes instead of spaces \\
     \midrule[\heavyrulewidth]
@@ -126,7 +126,9 @@ scanf("%d", &i);
 \end{lstlisting}
 \textbf{getchar Loop}
 \begin{lstlisting}
-while ((input = getchar()) != '\n') buffer[i++] = input;
+int input, i = 0; // int, so that EOF fits
+while (i < SIZE - 1 && (input = getchar()) != '\n'
+       && input != EOF) buffer[i++] = input;
 buffer[i] = '\0';
 \end{lstlisting}
 
@@ -161,7 +163,7 @@ Will run 1 or more times.
 // this is a compiler directive so
 // the compiler preprocesses it into a hardcoded value
 
-const type var_name;
+const type var_name = value;
 // read-only, scoped variable
 \end{lstlisting}
 
@@ -184,21 +186,21 @@ Strings are arrays of characters, terminated by a null-character '\textbackslash
 // Key functions
 
 // returns length of string
-size_t strlen(const char *str)
+size_t strlen(const char *str);
 
 // compares two strings
 // 0 if strings are both the same
 // <0 if first char that doesn't match is lower in s1 than s2
 // >0 if first char that doesn't match is higher in s1 than s2
-int strcmp(const char *s1, const char *s2)
+int strcmp(const char *s1, const char *s2);
 
 // copies string from src to dest
 // returns a pointer to the destination string
-char* strcpy(char *dest, const char *src)
+char* strcpy(char *dest, const char *src);
 
 // finds first occurrence of the string needle in the string haystack
 // returns a pointer
-char* strstr(const char *haystack, const char *needle)
+char* strstr(const char *haystack, const char *needle);
 
 \end{lstlisting}
 
@@ -235,6 +237,8 @@ Thus, we can also use pointer addition to access array elements:
 
 \subsubsection{Dynamic Memory Allocation}
 \begin{lstlisting}
+#include <stdlib.h>
+
 // can be used to allocate a certain number of bytes to a variable
 malloc(number_of_bytes);
 
@@ -242,16 +246,18 @@ malloc(number_of_bytes);
 int *dynamic_array = malloc(array_length * sizeof(int));
 
 // malloc'd data is stored on the heap,
-// while non-dynamic data is stored on the stack
+// while local variables are stored on the stack
 
 // alternatively clear the data to all zeroes before using it
 int *dynamic_array_2 = calloc(array_length, sizeof(int));
 
-// set default value of memory
+// set every byte of memory to a value (in string.h)
 memset(pointer, value, memory_size);
 
 // increase/decrease size of memory used (may move the data!)
-pointer = realloc(pointer, new_size);
+// returns NULL on failure, so don't overwrite pointer directly
+int *tmp = realloc(pointer, new_size);
+if (tmp != NULL) pointer = tmp;
 
 // remember to free data when you're done:
 free(dynamic_array);
@@ -306,7 +312,7 @@ gcc -c add.c # produces add.o
 
 \section{Bash Scripting}
 \subsection{Common Bash Commands}
-\begin{tabulary}{\linewidth}{@{}LL@{}} \toprule
+\begin{tabulary}{\linewidth}{@{}lL@{}} \toprule
 Command & Description \\ \midrule
 cat & outputs content of the file \\
 cd & change the working directory \\
@@ -315,7 +321,7 @@ ls & list directory contents \\
 man & show a command's man page \\
 mkdir & make a directory \\
 mv & move a file \\
-ps & lists all processes \\
+ps & lists processes (-e for all) \\
 pwd & print working directory \\
 rm & remove a file \\
 rmdir & removes a directory if it is empty \\
@@ -331,7 +337,7 @@ sed & replace occurrences of text \\
 \begin{lstlisting}
 -i # run in interactive (prompt user if unsure)
 -a # "all", for outputting usually output more data
--h # built-in help
+--help # built-in help
 \end{lstlisting}
 
 \begin{lstlisting}
@@ -373,10 +379,10 @@ echo $name
 # spaces denote argument application
 
 # command-line arguments
-$0 # shell script name
-$1 # first argument
-$2 # second argument (etc.)
-$# # number of command-line arguments
+echo $0 # shell script name
+echo $1 # first argument
+echo $2 # second argument (etc.)
+echo $# # number of command-line arguments
 
 # loops
 for i in $(command)
@@ -384,8 +390,8 @@ do
   # something, access w/ $i
 done
 
-$(command) # run the command and put output here
-`command` # does the same as above
+x=$(command) # run the command and put output here
+x=`command` # does the same as above
 # generally the former is preferred
 
 # traditional for loop
@@ -422,8 +428,8 @@ num1 -gt num2
 num1 -ge num2
 
 # str file and bool ops
-str1 = str2
-str1 != str2
+$str1 = $str2
+$str1 != $str2
 -r file # file exists and is readable
 -w file # file exists and is writable
 -d file # file is directory
@@ -457,19 +463,21 @@ read var1
 \subsection{Permissions}
 You know this
 \begin{lstlisting}
-chmod <ugo><+-><rwx>
+chmod <ugo><+-><rwx> file # eg chmod u+x script.sh
 \end{lstlisting}
 
 \subsection{Regex}
+Perl-style (eg \texttt{grep -P}); lazy, passive groups and \textbackslash d don't work in \texttt{grep -E}
+
 \begin{tabulary}{\linewidth}{@{}LL@{}}\toprule
     Syntax & Meaning \\ \midrule
     . & Any single character \\
     {[abc]} & Any of these characters, equivalent to (a$\vert$b$\vert$c) \\
     {[a-z]} & Any character in this range \\
-    {[\textasciicircum abc]} & None of these characters \\
-    {[\textasciicircum a-z]} & Not a character in this range \\
+    {[\texttt{\char94}abc]} & None of these characters \\
+    {[\texttt{\char94}a-z]} & Not a character in this range \\
     $\vert$ & Or \\
-    \textasciicircum  & Starts With \\
+    \texttt{\char94} & Starts With \\
     \$ & Ends with \\
     $?$ & Zero or one times (greedy) \\
     $??$ & Zero or one times (lazy) \\
@@ -511,7 +519,7 @@ Terminology:
     Term & Meaning \\ \midrule
     Nodes & Elements of a tree \\
     Edge & Connection between nodes \\
-    Leaf Node & Node on the very edge of a tree \\
+    Leaf Node & Node with no children \\
     Height & Number of edges on the \textbf{longest} path from a node to a leaf node, leaf node has height of 0 \\
     Depth & Number of edges on the path from a node to the root, the root has a depth of 0 \\
     \bottomrule

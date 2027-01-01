@@ -139,7 +139,7 @@ $x_{CM} = \frac{1}{M} \int x dm$ \\
 To solve this, relate $dm$ to density, $dx$, and $dy$.
 
 \subsection{Torque}
-$\tau = r \times F = rF \sin \theta = I \alpha$ \\
+$\vec{\tau} = \vec{r} \times \vec{F}$, $|\vec{\tau}| = rF \sin \theta$, $\tau_{net} = I \alpha$ \\
 Units of \si{\newton \cdot \metre}
 
 \subsubsection{Cross Product}
@@ -184,7 +184,7 @@ $$
 \subsubsection{Dipole moment}
 $$\vec{p} \equiv q_p \vec{r}_p = q_p (\vec{r}_+ - \vec{r}_-)$$
 Units: \si{\coulomb \cdot \metre} \\
-Dipoles have no net force, but can have a torque exerted if not angled parallel to e-field.
+In a uniform field, dipoles have no net force, but can have a torque exerted if not angled parallel to e-field.
 
 \subsubsection{Continuous Charge Distributions}
 1. Make a sketch of the charge distribution, mentally divide distribution into small segments. \\
@@ -203,7 +203,7 @@ Gauss's law, $\Phi_E = \frac{q}{\epsilon_0}$, shape of surface doesn't matter.
 
 For a point charge, $E = \frac{kQ}{r^2}$
 
-For a finite rod of length $2L$, at distance $y$ from its centre, $E = \frac{2k\lambda L}{y \sqrt{L^2 + y^2}}$
+For a finite rod of length $2L$, at perpendicular distance $y$ from its centre, $E = \frac{2k\lambda L}{y \sqrt{L^2 + y^2}}$
 
 For a ring of charge, $E_z = \frac{kQz}{(z^2 + R^2)^{3/2}}$, and as $z \gg R$, $E_z=\frac{kQ}{z^2}$
 
@@ -226,7 +226,7 @@ In electrostatic equilibrium, the electric field inside is zero. Thus, excess ch
 \subsubsection{Electric Potential Energy}
 $
 \Delta U = \frac{k_e q_1 q_2}{r_f} - \frac{k_e q_1 q_2}{r_i}
-$, or in a uniform field, $\Delta U = -qE \Delta r$ \\
+$, or in a uniform field, $\Delta U = -q\vec{E} \cdot \Delta \vec{r}$ \\
 $
 U_e = k_e \frac{q_1 q_2}{r}
 $ \\
@@ -249,11 +249,11 @@ Relative to infinity, $V_a \equiv V_a - V_\infty = -\int_\infty^a \vec{E} \cdot 
 Find E with Gauss's law.
 $E_r = -\odv{V}{r} \Rightarrow V = -\int E_r dr$
 
-For a sphere, integrate the voltage twice (one for outside, one for inside)
+For a sphere, integrate $E_r$ in two parts (one for outside, one for inside)
 
 \subsection{Magnetism}
 $$
-\vec{F} = q \vec{v} \times \vec{B} = I \vec{L} \times \vec{B}
+\vec{F}_\text{charge} = q \vec{v} \times \vec{B}, \quad \vec{F}_\text{wire} = I \vec{L} \times \vec{B}
 $$
 Where the direction of current is how positive charge carriers would flow.
 
@@ -282,7 +282,7 @@ Leads to:
 \end{align*}
 
 \subsection{Restoring Torques}
-For small rotational displacements, $\tau = - \kappa (\vartheta - \vartheta_0)$, which can be represented as $\vartheta = \vartheta_{max} \sin(\omega t + \phi_i)$, and $\omega = \sqrt{\frac{\kappa}{I}}$
+For small rotational displacements, $\tau = - \kappa (\vartheta - \vartheta_0)$, which can be represented as $\vartheta = \vartheta_0 + \vartheta_{max} \sin(\omega t + \phi_i)$, and $\omega = \sqrt{\frac{\kappa}{I}}$
 
 \subsection{Simple Pendulum}
 When $\sin \theta \cong \theta$, $\odv[order=2]{\theta}{t}=-\frac{g}{L}\sin\theta \approx -\frac{g}{L}\theta$. Thus, $\omega = \sqrt{\frac{g}{L}} \Rightarrow T = \frac{2 \pi}{\omega} = 2 \pi \sqrt{\frac{L}{g}}$, and position given by $\theta(t) = \theta_0 \cos(\omega t + \phi)$
@@ -296,12 +296,12 @@ To find the period:
 \end{enumerate}
 
 \subsection{Waves}
-For all waves: Energy is transferred over a distance, but matter is not transferred.
+For all travelling waves: Energy is transferred over a distance, but matter is not transferred.
 
 \subsubsection{Snapshot Graph vs History Graph}
 Snapshot Graph: Picture of [the whole] wave at an instant in time (position vs displacement) \\
 History Graph: Wave's displacement with time at a single point (single ``plane'') (time vs displacement) \\
-Two are mirror images of each other
+Two are mirror images of each other if the wave travels right (same orientation if left)
 
 \subsubsection{Travelling Wave}
 $y = f(x-ct)$: travels to the right \\
@@ -345,7 +345,7 @@ If $kx$ and $\omega t$ have opposite signs, the wave travels to the right, and i
 \subsubsection{Wave Superposition}
 You know constructive and destructive interference. Nodes are points that remain stationary (don't move up and down) in a medium
 
-Interference: Through path length difference, $\Delta r = |r_2 - r_1| = \left(\frac{\lambda}{2 \pi}\right) \phi$. \\
+Interference: Through path length difference (sources in phase), $\Delta r = |r_2 - r_1| = \left(\frac{\lambda}{2 \pi}\right) \phi$. \\
 When $\Delta r = n \lambda, n = 0, 1, ...$, constructive interference occurs. \\
 When $\Delta r = (n \lambda) / 2, n = 1, 3, 5, ...$, destructive interference occurs.
 
@@ -353,8 +353,9 @@ Nodes (destructive interference) occur at $kx=n\pi$, where n is a whole number.
 Antinodes (constructive interference) occur at $kx = n(\pi/2)$, where $n$ is an odd whole number.
 
 \subsubsection{Waves at Boundaries}
-Fixed boundary ($\mu_2 > \mu_1$): Reflected pulse is inverted, amplitude is unchanged. \\
-Loose boundary ($\mu_2 < \mu_1$): Reflected pulse is reversed but not inverted, amplitude is unchanged. \\
+Fixed / heavier string ($\mu_2 > \mu_1$): Reflected pulse is inverted. \\
+Loose / lighter string ($\mu_2 < \mu_1$): Reflected pulse is reversed but not inverted. \\
+Amplitude is unchanged for a fully fixed/loose end, otherwise part of the pulse is transmitted. \\
 
 \subsubsection{Standing Waves}
 Two sine waves with same amplitude, angular frequency, and wave number, moving in opposite directions.
@@ -380,18 +381,18 @@ $$
 \end{multicols}
 where $n = 0, 1, 2, 3, 4, ...$
 
-\subsubsection{Diffraction Grating}
+\subsubsection{Double Slit \& Diffraction Grating}
 \begin{tabular}{@{}ll@{}}\toprule
 Variable & Description \\ \midrule
-d & distance between grating lines \\
-$\theta$ & angle between paths \\
-L & distance from grating to screen \\
-y & gap between fringes \\
+d & distance between slits / grating lines \\
+$\theta$ & angle from central axis \\
+L & distance from slits to screen \\
+y & distance from central maximum \\
 \bottomrule
 \end{tabular}
 
-$y_{bright} = L \tan \theta_{bright} = \pm m \frac{\lambda L}{d}, m=0, 1, 2, ...$
-$y_{dark} = L \tan \theta_{dark} = \pm (n-\frac{1}{2})\frac{\lambda L}{d}, n = 1, 2, ...$
+Bright: $d \sin \theta = m \lambda$, $y = L \tan \theta \approx \pm m \frac{\lambda L}{d}$ (small $\theta$), $m=0, 1, 2, ...$ \\
+Dark (double slit only): $y \approx \pm (n-\frac{1}{2})\frac{\lambda L}{d}$ (small $\theta$), $n = 1, 2, ...$
 
 \section{Labs}
 \begin{multicols}{2}
@@ -400,9 +401,9 @@ $y_{dark} = L \tan \theta_{dark} = \pm (n-\frac{1}{2})\frac{\lambda L}{d}, n = 1
 \subsubsection{Standard uncertainty}
 Let $z$ be the result of the calculation: \\
 Sum/difference: $s_z=\sqrt{s_x^2+s_y^2}$ \\
-Product/quotient: $\frac{s_z}{z} = \sqrt{\left(\frac{s_x}{x}\right)^2+\left(\frac{s_y}{y}\right)^2}$ \\
-Multiply by constant: $s_z = cs_x$ \\
-Function: $s_z = \frac{df}{dx} s_x$
+Product/quotient: $\frac{s_z}{|z|} = \sqrt{\left(\frac{s_x}{x}\right)^2+\left(\frac{s_y}{y}\right)^2}$ \\
+Multiply by constant: $s_z = |c|s_x$ \\
+Function: $s_z = \left|\frac{df}{dx}\right| s_x$
 
 \subsubsection{Accuracy of Meters}
 Percent - $x\%$ of the reading \\
@@ -419,10 +420,10 @@ Wire voltmeter in parallel, and ammeter in series.
 \begin{center}
     \includegraphics[width=0.7\linewidth]{bridge.png} \\
 \end{center}
-$$X = R \frac{R_A}{R_B}$$
+$$X = R \frac{R_A}{R_B} \text{ when } V = 0$$
 
 \subsubsection{Notes about meters}
-When measuring with ammeters, increasing precision increases the current drop, as the resistance increases.
+An ammeter has some resistance, so wiring it in series lowers the current slightly.
 Similarly, a voltmeter will cause a voltage drop, which can become apparent when working with resistors with high resistances.
 \end{multicols}
 
