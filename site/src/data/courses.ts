@@ -162,6 +162,15 @@ export const courses: Course[] = [
     ],
   },
   {
+    dir: "MATH-3V03",
+    code: "MATH 3V03",
+    name: "Graph Theory",
+    sheets: [
+      { label: "Midterm", pdf: "3v03-midterm" },
+      { label: "Final", pdf: "3v03-exam" },
+    ],
+  },
+  {
     dir: "PHYSICS-1CC3",
     code: "PHYSICS 1CC3",
     name: "Modern Physics for the Chemical & Physical Sciences",
