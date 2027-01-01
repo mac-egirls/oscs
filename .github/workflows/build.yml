@@ -20,6 +20,8 @@ jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    env:
+      PDF_CACHE: .pdf-cache
     steps:
       - uses: actions/checkout@v7
 
@@ -32,13 +34,36 @@ jobs:
       - name: Check course registry
         run: node scripts/check-courses.mjs
 
+      # Reuse PDFs for courses that haven't changed. Only main saves this cache, so a PR
+      # can't affect what gets published. Run the workflow manually to rebuild every sheet.
+      - name: Restore unchanged PDFs
+        id: pdf-cache
+        if: github.event_name != 'workflow_dispatch'
+        uses: actions/cache/restore@v6
+        with:
+          path: .pdf-cache
+          key: pdfs-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: pdfs-
+
+      - name: Count sheets to compile
+        id: sheets
+        run: echo "stale=$(scripts/build-pdfs.sh --count-stale)" | tee -a "$GITHUB_OUTPUT"
+
       - name: Install TeX Live
+        if: steps.sheets.outputs.stale != '0'
         uses: zauguin/install-texlive@v4
         with:
           package_file: tl_packages
 
       - name: Compile cheat sheets
         run: scripts/build-pdfs.sh
+
+      - name: Save PDFs for reuse
+        if: github.ref == 'refs/heads/main' && steps.sheets.outputs.stale != '0'
+        uses: actions/cache/save@v6
+        with:
+          path: .pdf-cache
+          key: pdfs-${{ github.run_id }}-${{ github.run_attempt }}
 
       - name: Upload PDFs
         uses: actions/upload-artifact@v7

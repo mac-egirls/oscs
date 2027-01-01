@@ -411,3 +411,5 @@ site/node_modules/
 site/dist/
 site/.astro/
 site/public/pdfs/
+# PDFs reused between CI runs
+.pdf-cache/
