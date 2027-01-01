@@ -55,8 +55,16 @@ jobs:
         with:
           package_file: tl_packages
 
-      - name: Compile cheat sheets
-        run: scripts/build-pdfs.sh
+      # npm mostly waits on the network, so install while LaTeX uses the CPU.
+      - name: Compile cheat sheets and install site dependencies
+        run: |
+          npm ci --prefix site > "$RUNNER_TEMP/npm.log" 2>&1 &
+          npm=$!
+          status=0
+          scripts/build-pdfs.sh || status=$?
+          wait "$npm" || status=$?
+          cat "$RUNNER_TEMP/npm.log"
+          exit "$status"
 
       - name: Save PDFs for reuse
         if: github.ref == 'refs/heads/main' && steps.sheets.outputs.stale != '0'
@@ -74,9 +82,7 @@ jobs:
 
       - name: Build site
         working-directory: site
-        run: |
-          npm ci
-          npm run build
+        run: npm run build
 
       - name: Upload Pages artifact
         if: github.ref == 'refs/heads/main'
