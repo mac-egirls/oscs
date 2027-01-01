@@ -1,0 +1,470 @@
+% IF YOU CAN SEE THIS GO CONTRIBUTE >:(
+
+\documentclass[letterpaper, 8pt]{extarticle}
+\usepackage{amssymb,amsmath}
+\usepackage{multicol}
+\usepackage[landscape]{geometry}
+\usepackage{booktabs}
+\usepackage{ulem}
+\usepackage{enumitem}
+\usepackage{derivative}
+\usepackage{graphicx}
+
+% set minimum safe zones for printing
+\geometry{top=.5in,left=.5in,right=.5in,bottom=.5in}
+
+\newenvironment{Figure}
+  {\par\medskip\noindent\minipage{\linewidth}}
+  {\endminipage\par\medskip}
+
+\pagestyle{empty}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{0mm}%
+                                {-1ex plus -.5ex minus -.2ex}%
+                                {0.5ex plus .2ex}%x
+                                {\normalfont\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0mm}%
+                                {-1explus -.5ex minus -.2ex}%
+                                {0.5ex plus .2ex}%
+                                {\normalfont\normalsize\bfseries}}
+\renewcommand{\subsubsection}{\@startsection{subsubsection}{3}{0mm}%
+                                {-1ex plus -.5ex minus -.2ex}%
+                                {1ex plus .2ex}%
+                                {\normalfont\small\bfseries}}
+\makeatother
+\setcounter{secnumdepth}{0}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt plus 0.5ex}
+
+\title{1ZB3}
+
+\begin{document}
+
+\raggedright
+\footnotesize
+
+\begin{center}
+    {\textbf{1ZB3 Final - OSCS Edition}} \\
+\end{center}
+\begin{multicols*}{3}
+\setlength{\premulticols}{1pt}
+\setlength{\postmulticols}{1pt}
+\setlength{\multicolsep}{1pt}
+\setlength{\columnsep}{2pt}
+
+\section{Derivatives}
+\begin{multicols}{3}
+    $\odv*{\mathbf{e}^{g(x)}}{x} = g'(x) \mathbf{e}^{g(x)}$ \\
+    $\odv*{\ln g(x)}{x} = \frac{g'(x)}{g(x)}$
+    $\odv*{\ln x}{x} = \frac{1}{x}$ \\
+    $\odv*{\log_a(x)}{x} = \frac{1}{x \ln a}$
+    $\odv*{f/g}{x} = \frac{f'\,g - f\,g'}{g^2}$
+    $\odv*{\sin x}{x} = \cos x$ \\
+    $\odv*{\cos x}{x} = -\sin x$ \\
+    $\odv*{\tan x}{x} = \sec^2 x$ \\
+    $\odv*{\cot x}{x} = -\csc^2 x$ \\
+    $\odv*{\sec x}{x} = \sec x \tan x$ \\
+    $\odv*{\csc x}{x} = -\csc x \cot x$ \\
+    $\odv*{\sin^{-1} x}{x} = \frac{1}{\sqrt{1-x^2}}$ \\
+    $\odv*{\cos^{-1} x}{x} = -\frac{1}{\sqrt{1-x^2}}$ \\
+    $\odv*{\tan^{-1} x}{x} = \frac{1}{1+x^2}$
+\end{multicols}
+
+\section{Integrals}
+\begin{multicols}{2}
+    $\int n^x\ dx = \frac{n^x}{\ln n}$ \\
+    $\int \frac{1}{ax+b}\ dx = \frac{1}{a} \ln |ax + b| + c$ \\
+    {\scriptsize $\int u v\ dx = u \int v\ dx - \int u' (\int v dx)\ dx$} \\
+    $\int u\ dv = uv - \int v\ du$ \\
+    $\int f(\dashuline{g(x)}) \dotuline{g'(x) dx} \Rightarrow \int f(\dashuline{u})\ \dotuline{du}$ \\
+    $\int x^n\ dx = \frac{x^{n+1}}{n+1}, n \neq -1$ \\
+    $\int \sec x\ dx = \ln|\sec x + \tan x|$ \\
+    $\int \csc x\ dx = \ln|\csc x - \cot x|$ \\
+    $\int \tan x\ dx = \ln|\sec x|$ \\
+    $\int \cot x\ dx = \ln|\sin x|$ \\
+    $\int \sec^2 x dx = \tan x$ \\
+    $\int \csc^2 x dx = - \cot x$ \\
+    $\int \sinh x\ dx = \cosh x$ \\
+    $\int \cosh x\ dx = \sinh x$ \\
+    $\int \frac{1}{\sqrt{a^2-u^2}} du = \sin^{-1} \frac{u}{a}$ \\
+    $\int \frac{1}{a^2+u^2} du = \frac{1}{a} \tan^{-1} \frac{u}{a}$ \\
+    $\int \frac{1}{u \sqrt{u^2 - a^2}} du = \frac{1}{a} \sec^{-1} \frac{|u|}{a}$
+\end{multicols}
+
+\begin{tabular}{@{}llll@{}} \toprule
+If you see & use the sub & so that & and \\
+\midrule
+$\sqrt{a^2 - x^2}$ & $x = a \sin \theta$ & $dx = a \cos \theta\ d \theta$ & $\sqrt{a^2 - x^2} = a \cos \theta$ \\
+$\sqrt{a^2 + x^2}$ & $x = a \tan \theta$ & $dx = a \sec^2 \theta\ d \theta$ & $\sqrt{a^2 + x^2} = a \sec \theta$ \\
+$\sqrt{x^2 - a^2}$ & $x = a \sec \theta$ & $dx = a \sec \theta \tan \theta\ d \theta$ & $\sqrt{x^2-a^2} = a \tan \theta$ \\
+\bottomrule
+\end{tabular}
+
+\subsection{P-Integral}
+$\int_1^\infty \frac{1}{x^p} dx$
+if $p > 1$, converges.
+
+$\int_0^1 \frac{1}{x^p} dx$
+if $p < 1$, converges.
+
+\subsection{Improper Integrals}
+Take the limit as the integral approaches the point of infinite discontinuity. For discontinuities that lie within the range of integration, sum the two halves.
+
+\subsubsection{Comparison Theorem}
+If $0 \leq g(x) \leq f(x) < \infty$ for $a \leq x \leq b$,
+then $0 \leq \int_a^b g(x) dx \leq \int_a^b f(x) dx$.
+
+\begin{itemize}[leftmargin=1.4em]
+    \itemsep-0.20em
+    \item $\ln x < x$, for all positive $x$
+    \item $\dots \leq x^{1/3} \leq x^{1/2} \leq x \leq x^2 \leq x^3 \leq \dots$, for all $x \geq 1$
+    \item $x \leq e^x$, for all $x$
+    \item $n! \leq n^n$, for all positive integers n
+    \item $-1 \leq \sin x \leq 1$, for all x
+    \item $-1 \leq \cos x \leq 1$, for all x
+\end{itemize}
+
+\subsubsection{Integral Comparison Test}
+Assuming $f(x), g(x)$ are continuous in the range, and $f(x) \geq g(x) \geq 0$ for $x \geq a$, then
+
+\begin{enumerate}[leftmargin=1.4em]
+    \itemsep-0.20em
+    \item If $\int_a^\infty g(x) dx$ is divergent, $\int_a^\infty f(x) dx$ is divergent.
+    \item If $\int_a^\infty f(x) dx$ is convergent, $\int_a^\infty g(x) dx$ is convergent.
+\end{enumerate}
+
+Take note of
+\begin{enumerate}[leftmargin=1.4em]
+    \itemsep-0.20em
+    \item Functions must be positive in the range
+    \item Also holds for type 2 integrals (infinite discontinuities)
+    \item Watch the direction of the inequality
+\end{enumerate}
+
+\section{Sequences}
+Squeeze Theorem: If $c_n \leq a_n \leq b_n$ and $\lim_{n\to\infty} b_n = \lim_{n\to\infty} c_n = L$, then $\lim_{n\to\infty} a_n = L$ \\
+Absolute Value of Sequences: If $\lim_{n\to\infty} |a_n| = 0$, then $\lim_{n\to\infty} a_n = 0$ \\
+Monotonic Sequence Theorem: Any monotonic (moving in one direction) and bounded sequence is convergent
+
+\subsection{Induction}
+\begin{enumerate}[leftmargin=1.4em]
+    \itemsep-0.20em
+    \item Show property is true for $n=1$
+    \item Assume property is true for $n=k$ and show it's true for $k+1$
+    \item Conclude property is true for all $n$
+\end{enumerate}
+
+\section{Series}
+Series converging $\to$ Sequence converging to 0 \\
+Sequence converging to 0 $\not\to$ Series converging \\
+Adding/subtracting convergent series produces another convergent series
+
+\subsection{Geometric Series}
+$\sum_{n=1}^\infty ar^{n-1}$,
+$S_N = a \frac{1-r^N}{1-r}, r \neq 1$,
+$S = \frac{a}{1-r}$ \\
+If $|r| < 1$, convergent.
+
+\subsection{Telescoping Series}
+In the form of $\frac{1}{1}-\frac{1}{2}+\frac{1}{2} \dots$
+Cancel terms out, look for the negative!
+
+\subsection{P-Series}
+$\sum_{n=1}^\infty \frac{1}{n^p}$ \\
+If $p > 1$, convergent.
+
+\subsection{Picking a Test}
+\begin{enumerate}[leftmargin=1.4em]
+    \itemsep-0.20em
+    \item Terms likely to diverge on the limit $\to$ Divergence Test
+    \item Special Series $\to$ P-Series, Geometric Series
+    \item Similar to above $\to$ Series Comparison Test
+    \item Rational Expression with polynomials / radicals $\to$ Series Comparison Test, Limit Comparison Test
+    \item Contains $n!$ or $c^n$ $\to$ Ratio Test
+    \item Has a $(-1)^{\{n, n+1\}}$ $\to$ Alternating Series Test
+    \item Rearranged to $a_n = (b_n)^n$ $\to$ Root Test
+    \item Positive, Decreasing, Easily Integrable $\to$ Integral Test
+\end{enumerate}
+
+\subsection{Divergence Test}
+For $\sum_{n=1}^\infty a_n$, if $\lim_{n\to\infty} a_n \neq 0$ or = DNE, then diverges.
+Remember the opposite does not hold true!
+
+\subsection{Integral Test}
+\textbf{Given that $f(x)$ is continuous, positive, and decreasing on $[1, \infty)$, }
+$\int_1^\infty f(x) dx$ has \uline{same convergence} as $\sum_{n=1}^\infty a_n$, where $a_n = f(n)$ \\
+
+\subsubsection{Remainder Estimate}
+Partial Sum: $\int_{k+1}^\infty f(x) dx \leq R_k \leq \int_k^\infty f(x) dx$, where $R_k$ is error in approximation \\
+Sum of Series: $s_k + \int_{k+1}^\infty f(x) dx \leq s = s_k + R_k \leq s_k + \int_k^\infty f(x) dx$
+
+\subsection{Comparison Tests}
+Use Geometric Series or P-Series.
+\subsubsection{Direct Comparison Test / Series Comparison Test}
+\textbf{Terms must be non-negative} \\
+If $a_n \leq b_n$ for large $n$ \& $\sum_{n=1}^\infty b_n$ converges, $\sum_{n=1}^\infty a_n$ converges. \\[2pt]
+If $a_n \geq b_n$ for large $n$ \& $\sum_{n=1}^\infty b_n$ diverges, $\sum_{n=1}^\infty a_n$ diverges. \\
+
+\subsubsection{Limit Comparison Test}
+\textbf{Both series must be positive for all $n$} \\
+For $\sum_{n=1}^\infty a_n$ and $\sum_{n=1}^\infty b_n$, if $\lim_{n\to\infty} \frac{a_n}{b_n} = C$, $0 < C < \infty$, either both converge or both diverge.
+
+\subsection{Alternating Series}
+$\sum_{n=1}^\infty(-1)^n b_n$ or $\sum_{n=1}^\infty(-1)^{n+1} b_n$, $b_n \geq 0$. \\
+$\sum_{k=0}^{\infty}(-1)^kx^k=\frac{1}{1+x}, |x| < 1$
+\subsubsection{Alternating Series Test}
+Converges if $\lim_{n \to \infty} b_n = 0$, $\{b_n\}$ is decreasing. \\
+Estimation: $|R_N| = |S-S_N| \leq |b_{N+1}|$.
+
+\subsection{Absolute Convergence}
+Absolutely Convergent: $\sum_{n=1}^\infty |a_n|$ converges \\[2pt]
+Conditionally Convergent: $\sum_{n=1}^\infty a_n$ converges, but $\sum_{n=1}^\infty |a_n|$ diverges
+
+\subsection{Ratio Test}
+$L = \lim_{n\to\infty} \left|\frac{a_{n+1}}{a_n}\right|$ \hspace{1em}
+\begin{tabular}{@{}ll@{}}
+\toprule
+    $L<1$ & Absolutely Convergent \\
+    $L>1$ or $L=\infty$ & Divergent \\
+    $L=1$ & Inconclusive \\
+\bottomrule
+\end{tabular}
+
+\subsection{Root Test}
+$L = \lim_{n\to\infty} \sqrt[n]{|a_n|}$
+\hspace{1em}
+\begin{tabular}{@{}ll@{}}
+    \toprule
+    $L<1$ & Absolutely Convergent \\
+    $L>1$ or $L=\infty$ & Divergent \\
+    $L=1$ & Inconclusive \\
+    \bottomrule
+\end{tabular}
+
+\subsection{Power Series}
+$\sum_{n=0}^\infty C_n (x-a)^n$ (a is the ``centre point'' (series centered at a))
+
+\subsubsection{Convergence}
+Use Ratio Test for Power Series:
+$\sum_{n=0}^\infty a_n(x-a)^n$ converges for $x$ such that
+$\lim_{n \to \infty} \left|\frac{a_{n+1}(x-a)^{n+1}}{a_n(x-a)^n}\right| < 1$, aka
+$\lim_{n \to \infty} \left|\frac{a_{n+1}}{a_n}\right| \left|x-a\right| < 1$
+Remember that radius of convergence is half of the interval size! (radius, not diameter!)
+
+\subsubsection{Differentiating and Integrating Power Series}
+$f'(x) = \sum_{n=1}^\infty C_n n(x-a)^{n-1}$ \\
+$\int f(x) dx = \left(\sum_{n=0}^\infty \frac{C_n(x-a)^{n+1}}{n+1}\right) + C$ \\
+$R$ stays the same, endpoints may change! Re-check them before using them for interval of convergence!
+
+\subsection{Equality Theorem}
+If $f(x) = T_n(x) + R_n(x)$, where $T_n(x)$ is the $n^\text{th}$-degree Taylor Polynomial of $f$ at $a$, and if $\lim_{n\to\infty} R_n(x) = 0$ for $|x - a| < R$, then $f(x) = T_\infty(x)$ on $|x - a| < R$.
+
+\subsection{Taylor Series}
+$f(x) = \sum_{n=0}^\infty \frac{f^{(n)} (a)}{n!} (x-a)^n$
+Maclaurin Series is the same, with $a = 0$.
+
+\subsubsection{Taylor Remainder Theorem}
+If $|f^{(n+1)}(x)| \leq M$ for $|x-a| \leq d$, \\
+then $|R_n(x)| \leq \frac{M}{(n+1)!}|x-a|^{n+1}$ for $|x-a| \leq d$.
+
+\subsubsection{Binomial Coefficients}
+$\binom{k}{n} = \frac{k(k-1)(k-2)\dots(k-n+1)}{n!}$
+
+\subsubsection{Common Maclaurin Series}
+\begin{tabular}{@{}cll@{}} \toprule
+Function & Expansion & Radius \\ \midrule
+$\frac{1}{1-x}$ & $\sum_{n=0}^\infty x^n$ & $R=1$ \\
+$e^x$ & $\sum_{n=0}^\infty \frac{x^n}{n!}$ & $R=\infty$ \\
+$\sin{x}$ & $\sum_{n=0}^\infty (-1)^n \frac{x^{2n+1}}{(2n+1)!}$ & $R=\infty$ \\
+$\cos{x}$ & $\sum_{n=0}^\infty (-1)^n \frac{x^{2n}}{(2n)!}$ & $R=\infty$ \\
+$\arctan{x}$ & $\sum_{n=0}^\infty (-1)^n \frac{x^{2n+1}}{2n+1}$ & $R=1$ \\
+$\ln{(1+x)}$ & $\sum_{n=1}^\infty(-1)^{n-1} \frac{x^n}{n}$ & $R=1$ \\
+$(1+x)^k$ & $\sum_{n=0}^\infty \binom{k}{n}x^n$ & $R=1$ \\
+\bottomrule
+\end{tabular}
+
+\section{Applications of Integration}
+\subsection{Arc Length}
+ $\int_a^b \sqrt{1+[f'(x)]^2}dx$
+\subsection{Surfaces of Revolution}
+\subsubsection{About x-axis}
+$y=f(x), a \leq x \leq b, \int_a^b 2 \pi f(x) \sqrt{1+(f'(x))^2} dx$ \\
+$x=g(y), c \leq y \leq d, \int_c^d 2 \pi y \sqrt{1+(g'(y))^2} dy$
+\subsubsection{About y-axis}
+$y=f(x), a \leq x \leq b, \int_a^b 2 \pi x \sqrt{1+(f'(x))^2} dx$ \\
+$x=g(y), c \leq y \leq d, \int_c^d 2 \pi g(y) \sqrt{1+(g'(y))^2} dy$
+
+\subsection{Hydrostatics}
+$P=\rho gh$ (h is distance from \textbf{surface of water}), $F = PA$ \\
+Thus, $F = \int \rho g h dA = \int \rho g h w dh$
+
+\section{Differential Equations}
+\subsection{Growth Models}
+\subsubsection{Exponential Growth}
+$\frac{dP}{dt} = kP \Rightarrow P(t) = P_0 e^{kt}$
+(for decay, k is negative)
+
+\subsubsection{Logistic Growth Model (Population Growth)}
+Limited resources \\[2pt]
+$\frac{dP}{dt} = rP(1-\frac{P}{K})$ ($K$ is carrying capacity) \\[2pt]
+$0<P<K \Rightarrow$ population is growing, $P>K \Rightarrow$ population is shrinking
+
+\subsection{Separable ODEs}
+$\frac{dy}{dx} = f(x) g(y) \Rightarrow \frac{dy}{g(y)} = f(x) dx \Rightarrow \int \frac{1}{g(y)} dy = \int f(x) dx + C$ (check $g(y) = 0$ separately) \\
+Remember, you can treat differentiating a function wrapping $y(x)$ as chain ruling the function, with the multiply by derivative part replaced by $\odv{y}{x}$
+
+\subsubsection{Orthogonal Trajectories}
+\begin{enumerate}[leftmargin=1.4em]
+    \itemsep-0.20em
+    \item Find $m=\frac{dy}{dx}$ (hint, differentiate both sides w.r.t. x)
+    \item Eliminate the family's constant using the original equation
+    \item New slope is $\frac{-1}{m}$
+    \item Solve for y as a separable ode
+\end{enumerate}
+
+\subsubsection{Mixing Problems}
+$\frac{ds}{dt} = (\text{rate in}) - (\text{rate out})$
+
+\subsubsection{Newton's Law of Cooling}
+$\frac{dT}{dt} = k(T-T_s)$, $k < 0$ (separable ODE)
+
+\subsubsection{Compound Interest}
+$A = A_0\left(1+\frac{r}{n}\right)^{nt}$, or continuously ($n \to \infty$), $\odv{A}{t} = r A \Rightarrow A = A_0 e^{rt}$ \\
+Where $r$ is interest rate, $n$ is \# of compounds per year, $r/n$ is compounding rate per period
+
+\subsection{Linear ODEs}
+In the form of $y' + P(x)y = Q(x)$ \\
+Find integrating factor: $I(x) = e^{\int P(x) dx}$ \\
+General Solution: $y(x) = \frac{1}{I(x)} \int I(x) Q(x) dx$ ($+C$ in the numerator)
+
+\subsubsection{Electrical Circuits}
+$L \frac{dI}{dt} + RI = E(t)$ (L: inductance, R: resistance, I: current, E: voltage)
+
+\section{Parametric Equations}
+\subsection{Slope}
+$\frac{dy}{dt} = \frac{dy}{dx} \cdot \frac{dx}{dt} \Rightarrow
+\frac{dy}{dx} = \frac{dy/dt}{dx/dt}$ \\
+Can also be used to find higher order derivatives, eg
+$\frac{d}{dx}\left(\frac{dy}{dx}\right) = \frac{d^2y}{dx^2} = \frac{\frac{d}{dt} \left(\frac{dy}{dx}\right)}{\frac{dx}{dt}}$
+
+\subsection{Areas}
+$\int_a^b y dx = \int_c^d g(t) f'(t) dt$
+(make sure to convert bounds from x to t) \\
+$x = f(t) \Rightarrow \frac{dx}{dt} = f'(t) \Rightarrow dx = f'(t) dt$,
+$y = g(t)$ \\
+Only trace out the curve \textbf{once}
+
+\subsection{Arc Length}
+$\int_c^d \sqrt{[f'(t)]^2 + [g'(t)]^2} dt$ or
+$\int_c^d \sqrt{\left(\frac{dx}{dt}\right)^2 + \left(\frac{dy}{dt}\right)^2} dt$
+(bounds on t)
+
+\subsection{Surface Area}
+\subsubsection{About x-axis}
+$\int_c^d 2\pi g(t) \sqrt{[f'(t)]^2 + [g'(t)]^2} dt$
+\subsubsection{About y-axis}
+$\int_c^d 2\pi f(t) \sqrt{[f'(t)]^2 + [g'(t)]^2} dt$
+
+\section{Polar Coordinates}
+(magnitude, angle)
+\subsection{Polar to Cartesian}
+$(r, \theta) \to (x, y) = (r \cos{\theta}, r \sin{\theta})$
+\subsection{Cartesian to Polar}
+$r = \sqrt{x^2+y^2}$, $\tan \theta = \frac{y}{x}$ (pick $\theta$ in the same quadrant as $(x, y)$)
+
+\begin{Figure}
+    \centering
+    \includegraphics[height=0.55\linewidth]{unit-circle.png}
+\end{Figure}
+
+\subsection{Polar Curves}
+\begin{enumerate}[leftmargin=1.4em]
+    \itemsep-0.20em
+    \item Sketch in $(r, \theta)$-space
+    \item Sketch in $(x, y)$-space
+\end{enumerate}
+
+\begin{Figure}
+    \centering
+    \includegraphics[width=\linewidth]{common-polar-curves.png}
+    (dimpled lima\c{c}on is $b < a < 2b$)
+\end{Figure}
+
+\section{Multivariable Functions}
+\subsection{Contour Maps}
+$z = f(x, y) = C$, try various values for C and solve for y / x\\
+Same idea for functions of 3 variables, but with level surfaces in 3-D
+
+\subsection{Multivariable Limits}
+Formal definition:
+$\lim_{(x,y) \to (a,b)} f(x, y) = L$ if $\forall \epsilon > 0, \exists \delta > 0$ such that if $(x, y) \in \text{dom}\ f$ and $0 < \sqrt{(x-a)^2 + (y-b)^2} < \delta$, then $|f(x, y) - L| < \epsilon$.
+
+Hard to show limit exists, easy to show it doesn't exist. \\
+\subsubsection{Showing a Limit Doesn't Exist}
+Take limit along 2 different paths and show they approach different values.
+\begin{enumerate}[leftmargin=1.4em]
+    \itemsep-0.20em
+    \item Try x-axis and y-axis first (if applicable)
+    \item Make a substitution y=f(x) or x=g(y) such that degree of numerator and denominator match
+    \item If limit contains trig, log, exp functions, try to sub such that expression simplifies (eg for $\ln(x)$, try approaching along $x=1$ such that $\ln(x) = \ln(1) = 0$)
+\end{enumerate}
+
+\subsubsection{Showing a Limit Exists}
+Try direct sub, if it doesn't work,
+\begin{enumerate}[leftmargin=1.4em]
+    \itemsep-0.20em
+    \item Algebraic Simplification
+    \item Squeeze Theorem
+\end{enumerate}
+Sometimes it's just unsolvable given the tools we have right now.
+
+\subsection{Multivariable Continuity}
+$\lim_{(x, y) \to (a, b)} f(x, y) = f(a, b)$ \\
+Finding areas of continuity: Find when parts of the function provided are discontinuous, and use those to find areas of discontinuity
+
+\section{Partial Derivatives}
+For simple x/y partial derivatives:
+Treat the non-selected variables as constants
+
+\subsection{Higher Derivatives}
+\textbf{Clairaut's Theorem:} If $f_{xy}$ and $f_{yx}$ are continuous around a point $(x, y) = (a, b)$, then $\frac{\partial^2 f}{\partial y \partial x} = \frac{\partial^2 f}{\partial x \partial y}$
+
+\subsection{Tangent Planes (Linearization)}
+Use 1st degree Taylor to approximate a linear function
+$z = f(a, b) + f_x(a, b)(x-a) + f_y(a, b)(y-b)$
+
+\subsection{Differentials}
+Estimating error in measurement (error being dx), since error is small relative to measurement use a linearization. \\
+$dy = f'(a) dx$ \\
+$dz = f_x(a,b) dx + f_y(a,b) dy$
+
+\subsection{Multivariable Chain Rule}
+Use a tree diagram, differentiate along all branches from $z$ to $t$, multiplying along a branch, and adding between branches.
+Eg:
+$\odv{z}{t}=\pdv{f}{x}\odv{x}{t} + \pdv{f}{y}\odv{y}{t}$
+
+\subsubsection{Implicit Differentiation}
+For one independent variable:
+\begin{enumerate}[leftmargin=1.4em]
+    \itemsep-0.20em
+    \item Shift everything with x and y to one side, constants to the other
+    \item Differentiate both sides w.r.t. $x$
+    \item $\pdv{F}{x} + \pdv{F}{y}\odv{y}{x} = 0 \Rightarrow \odv{y}{x} = -\frac{F_x}{F_y}$
+\end{enumerate}
+
+\section{Directional Derivatives}
+For any \textbf{unit} direction $\Vec{u} = (a, b)$: \\
+$\mdif{\Vec{u}}f = \nabla f \cdot \Vec{u}$
+where $\nabla f = (f_x, f_y, \dots)$. \\
+$\mdif{\Vec{u}}f$ can be thought of as the ``slope'' (signed rate of change) in the direction indicated.
+
+\subsection{Direction and Magnitude of Steepest Ascent}
+(for steepest descent, use $-\nabla f$) \\
+\textbf{Direction} unit vector is just the normalized vector of $\nabla f(x, y, \dots)$ at the coordinates provided:
+$\hat{u} = \frac{\nabla f(x, y, \dots)}{|\nabla f(x, y, \dots)|}$
+\\
+\textbf{Magnitude} is just the norm of the gradient, $|\nabla f| = \sqrt{f_x^2 + f_y^2 + \dots}$
+
+\end{multicols*}
+
+\end{document}

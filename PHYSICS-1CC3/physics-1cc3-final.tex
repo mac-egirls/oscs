@@ -1,0 +1,432 @@
+% IF YOU CAN SEE THIS GO CONTRIBUTE >:(
+
+\documentclass[letterpaper, 8pt]{extarticle}
+\usepackage{amsmath}
+\usepackage{multicol}
+\usepackage[landscape]{geometry}
+\usepackage{booktabs}
+\usepackage{tabulary}
+\usepackage{graphicx}
+\usepackage{siunitx}
+\usepackage{derivative}
+
+% set minimum safe zones for printing
+\geometry{top=.5in,left=.5in,right=.5in,bottom=.5in}
+
+\newenvironment{Figure}
+  {\par\medskip\noindent\minipage{\linewidth}}
+  {\endminipage\par\medskip}
+
+\pagestyle{empty}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{0mm}%
+                                {-1ex plus -.5ex minus -.2ex}%
+                                {0.5ex plus .2ex}%x
+                                {\normalfont\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0mm}%
+                                {-1explus -.5ex minus -.2ex}%
+                                {0.5ex plus .2ex}%
+                                {\normalfont\normalsize\bfseries}}
+\renewcommand{\subsubsection}{\@startsection{subsubsection}{3}{0mm}%
+                                {-1ex plus -.5ex minus -.2ex}%
+                                {1ex plus .2ex}%
+                                {\normalfont\small\bfseries}}
+\makeatother
+\setcounter{secnumdepth}{0}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt plus 0.5ex}
+
+% Custom siunitx defs
+\DeclareSIUnit\noop{\relax}
+
+\NewDocumentCommand\prefixvalue{m}{%
+\qty[prefix-mode=extract-exponent,print-unity-mantissa=false]{1}{#1\noop}
+}
+
+\title{1CC3}
+
+\begin{document}
+
+\raggedright
+\small
+
+\begin{center}
+    {\textbf{1CC3 Final - OSCS Edition}} \\
+\end{center}
+\begin{multicols*}{3}
+\setlength{\premulticols}{1pt}
+\setlength{\postmulticols}{1pt}
+\setlength{\multicolsep}{1pt}
+\setlength{\columnsep}{2pt}
+
+\section{SI Prefixes}
+\vspace{2pt}
+\begin{multicols}{2}
+    \begin{tabular}{@{}lll@{}} \toprule
+        Name    & Symbol            & Factor \\ \midrule
+        giga    & \si{\giga\noop}   & \prefixvalue{\giga\noop} \\
+        mega    & \si{\mega\noop}   & \prefixvalue{\mega\noop} \\
+        kilo    & \si{\kilo\noop}   & \prefixvalue{\kilo\noop} \\
+        \bottomrule
+    \end{tabular}
+    \begin{tabular}{@{}lll@{}} \toprule
+        Name    & Symbol            & Factor \\ \midrule
+        centi   & \si{\centi\noop}  & \prefixvalue{\centi\noop} \\
+        milli   & \si{\milli\noop}  & \prefixvalue{\milli\noop} \\
+        micro   & \si{\micro\noop}  & \prefixvalue{\micro\noop} \\
+        nano    & \si{\nano\noop}   & \prefixvalue{\nano\noop} \\
+        pico    & \si{\pico\noop}   & \prefixvalue{\pico\noop} \\
+        \bottomrule
+    \end{tabular}
+\end{multicols}
+
+\section{Calculus}
+\vspace{2pt}
+\begin{multicols}{2}
+    $\frac{df}{dx} = \frac{df}{du} \frac{du}{dx}$ \\
+    $\frac{d}{dx}(x^n) = nx^{n-1}$ \\
+    $\frac{d}{dx}(e^{ax}) = ae^{ax}$ \\
+    $\frac{d}{dx}(\ln ax) = \frac{1}{x}$ \\
+    $\frac{d}{dx}[\sin(ax)] = a \cos(ax)$ \\
+    $\frac{d}{dx}[\cos(ax)] = -a \sin(ax)$ \\
+    $\int x^n dx = \frac{1}{n+1} x^{n+1}, n \neq -1$ \\
+    $\int e^{ax} dx = \frac{1}{a}e^{ax}$ \\
+    $\int \frac{dx}{x+a} = \ln |x+a|$ \\
+    $\int \cos(ax) dx = \frac{1}{a} \sin(ax)$ \\
+    $\int \sin(ax) dx = -\frac{1}{a} \cos(ax)$ \\
+\end{multicols}
+
+\section{Vector Products}
+\begin{multicols}{2}
+$\vec{A} \cdot \vec{B} = AB \cos \theta$
+
+$|\vec{A} \times \vec{B}| = AB \sin \theta$
+\end{multicols}
+
+\section{Kinematics}
+\vspace{2pt}
+\begin{multicols}{3}
+    $d=v_i t + \frac{1}{2} a t^2$ \\
+    $v_f^2 = v_i^2 + 2 a d$ \\
+    $v_f = v_i + a t$ \\
+    $d = \frac{v_i + v_f}{2} t$
+\end{multicols}
+
+\section{Rotational Mechanics}
+\vspace{2pt}
+\begin{multicols}{2}
+Rotational Position: $\vartheta = \frac{s}{r}$, unitless, increases by $2 \pi$ for each full rotation \\
+$\theta r = x, \omega r = v, \alpha r = a$ \\
+$a_c = r \omega^2$ \\
+$T = \frac{2 \pi}{\omega} =\frac{1}{f}$ \\
+
+\begin{center}
+    \includegraphics[width=0.45\linewidth]{right-hand-rule.png}
+\end{center}
+\end{multicols}
+
+\subsection{COM and Inertia}
+\subsubsection{Moment of Inertia}
+Units of \si{\kilo\gram \cdot \metre^2}
+
+\subsubsection{Integrating Inertia}
+$I=\int r^2 dm$ \\
+For 1D-ish, integrate through the line, treating the width of the length as $dx$, and the height as either constant or varying with $x$. \\
+For 2D, do a double integral, with the bounds of one of the integrals defined by the other variable. The area is $dydx$.
+
+\subsubsection{Integrating Centre of Mass}
+$x_{CM} = \frac{1}{M} \int x dm$ \\
+To solve this, relate $dm$ to density, $dx$, and $dy$.
+
+\subsection{Torque}
+$\vec{\tau} = \vec{r} \times \vec{F}$, $|\vec{\tau}| = rF \sin \theta$, $\tau_{net} = I \alpha$ \\
+Units of \si{\newton \cdot \metre}
+
+\subsubsection{Cross Product}
+\begin{multicols}{2}
+    \begin{align*}
+        i \times i &= j \times j = k \times k = 0 \\
+        i \times j &= k = -(j \times i) \\
+    \end{align*}
+    \begin{align*}
+        j \times k &= i = -(k \times j) \\
+        k \times i &= j = -(i \times k) \\
+    \end{align*}
+\end{multicols}
+
+\subsubsection{Solving equilibrium problems}
+Start with extended FBD \\
+Generate at most 3 \textbf{independent} equations. Possible combinations: \\
+
+1. Two force equations, one torque equation \\
+2. One force equation (components along an axis), two torque equations (about two different ``pivots'') \\
+3. Three torque equations (about three different ``pivots'') \\
+\textbf{2 and 3 don't always make independent equations! Cannot pick three collinear pivot points, and cannot pick a force component along an axis perpendicular to the line between pivot points.}
+
+\subsection{Angular Momentum and Energy}
+\subsubsection{Angular Momentum}
+Units: \si{\kilo\gram \cdot \metre^2 \per \second} \\
+$\vec{L} = I \vec{\omega}$ \hspace{1em}
+$\frac{d\vec{L}}{dt} = \vec{\tau}_{net}$ \\
+If there is no net torque acting on a system, the angular momentum is conserved. \\
+Energy: Joules (\si{\joule})
+
+\section{Electricity \& Magnetism}
+\subsection{Electrostatics}
+Field lines start on positive charge and terminate on negative charge
+\subsubsection{Electric field}
+Units: \si{\newton\per\coulomb} \\
+Always points from positive to negative (points in the direction a positive charge would move in response) \\
+$$
+\vec{E} = \int d\vec{E}_\text{s} = k \int \frac{dq_\text{s}}{r^2_{\text{sP}}} \hat{r}_{\text{sP}}
+$$
+
+\subsubsection{Dipole moment}
+$$\vec{p} \equiv q_p \vec{r}_p = q_p (\vec{r}_+ - \vec{r}_-)$$
+Units: \si{\coulomb \cdot \metre} \\
+In a uniform field, dipoles have no net force, but can have a torque exerted if not angled parallel to e-field.
+
+\subsubsection{Continuous Charge Distributions}
+1. Make a sketch of the charge distribution, mentally divide distribution into small segments. \\
+2. Choose a coordinate system that allows you to express the position of the segment in a minimum number of coordinates (use these to integrate) \\
+3. Draw vector showing electric field caused by segment at point of interest, examine how components of vector change as position of segment varies. Look for components that cancel! \\
+4. Determine whether charge distribution is 1D, 2D, or 3D, and express $dq_s$ in terms of the corresponding charge density of object and integration variable(s). \\
+5. Express factor $\frac{1}{r_{sP}^2}$, where $r_{sP}$ is distance between $dq_s$ and POI, in terms of integration variables.
+
+\subsubsection{Gauss's Law \& Electric Flux}
+
+$\Phi_E \equiv EA \cos \theta = \vec{E} \cdot \vec{A}$ \hspace{1em}
+For a closed surface,
+$\Phi_E = \oint \vec{E} \cdot \vec{dA}$ \\
+
+Gauss's law, $\Phi_E = \frac{q}{\epsilon_0}$, shape of surface doesn't matter.
+
+For a point charge, $E = \frac{kQ}{r^2}$
+
+For a finite rod of length $2L$, at perpendicular distance $y$ from its centre, $E = \frac{2k\lambda L}{y \sqrt{L^2 + y^2}}$
+
+For a ring of charge, $E_z = \frac{kQz}{(z^2 + R^2)^{3/2}}$, and as $z \gg R$, $E_z=\frac{kQ}{z^2}$
+
+For a uniform sphere, $E_{out} = \frac{kQ}{r^2} \hat{r}, r > R$, and $E_{in} = \frac{kQ}{R^3}r \hat{r}, r < R$, where $r$ is radius we are examining, and $R$ is radius of sphere.
+
+For an infinite sheet of charge, $E = \frac{\sigma}{2 \epsilon_0}$
+
+Use symmetry to solve:
+\begin{tabulary}{\linewidth}{@{}lLLL@{}} \toprule
+Symmetry & Electric field geometry & Gaussian surface & To find electric flux \\ \midrule
+Spherical & $\vec{E}$ radiates uniformly outward in 3 dimensions & Concentric sphere & At all points, $\vec{E}$ is perpendicular to surface and has same magnitude \\
+Cylindrical & $\vec{E}$ radiates uniformly outward perpendicular to axis & Coaxial cylinder & Cylindrical surface - $\vec{E}$ is perpendicular to surface and has same magnitude, End faces - $\vec{E}$ is parallel to face, so flux is zero. \\
+Planar & $\vec{E}$ is uniform and perpendicular to plane & Cylinder or box perpendicular to plane & Surface perpendicular to plane - $\vec{E}$ is parallel to face, so flux is zero, Faces parallel to plane - At all points, $\vec{E}$ is perpendicular to surface and has same magnitude. \\
+\bottomrule
+\end{tabulary}
+
+\subsubsection{Properties of Conductors}
+In electrostatic equilibrium, the electric field inside is zero. Thus, excess charges are always found on the surface of the conductors.
+
+\subsubsection{Electric Potential Energy}
+$
+\Delta U = \frac{k_e q_1 q_2}{r_f} - \frac{k_e q_1 q_2}{r_i}
+$, or in a uniform field, $\Delta U = -q\vec{E} \cdot \Delta \vec{r}$ \\
+$
+U_e = k_e \frac{q_1 q_2}{r}
+$ \\
+For a system of charges,
+$
+U_e = \sum_{i<j} \frac{k q_i q_j}{r_{ij}}
+$
+
+\subsubsection{Electric Potential}
+Electric potential, like electric fields, doesn't change when adding a test charge.
+$$V = \frac{U_e}{q}$$
+Where $V$ is the ability to alter the energy of charges (ability to do work), $q$ is a test charge. \\
+$V_\text{p} = \int d V_\text{s} = \frac{1}{4\pi\epsilon_0} \int \frac{dq_\text{s}}{r_\text{sP}}$ \\
+For a point charge, $V = \frac{kQ}{r}$, where $Q$ is the point charge's charge (for multiple points, use superposition, aka sum the electric potential values) \\
+For a uniform E Field, $U_e(\vec{x}) = -q E x$ and $V(\vec{x}) = \frac{U_e(\vec{x})}{q} = -E x$ \\
+
+Relative to infinity, $V_a \equiv V_a - V_\infty = -\int_\infty^a \vec{E} \cdot \vec{dl}$ \\
+
+\textbf{Potential and Gauss's Law:} \\
+Find E with Gauss's law.
+$E_r = -\odv{V}{r} \Rightarrow V = -\int E_r dr$
+
+For a sphere, integrate $E_r$ in two parts (one for outside, one for inside)
+
+\subsection{Magnetism}
+$$
+\vec{F}_\text{charge} = q \vec{v} \times \vec{B}, \quad \vec{F}_\text{wire} = I \vec{L} \times \vec{B}
+$$
+Where the direction of current is how positive charge carriers would flow.
+
+\subsubsection{Velocity Perpendicular to Magnetic Field}
+$$
+T=\frac{2 \pi m}{|q|B}, \omega = \frac{|q|B}{m}
+$$
+
+\subsubsection{Ampere's Law}
+$$
+\oint \vec{B} \cdot \vec{dl} = \mu_0 I
+$$
+For a wire at a distance $d$ away, the field is $B = \frac{\mu_0 I}{2 \pi d}$
+
+\section{Periodic Motion}
+Most commonly used is Simple Harmonic Motion (SHM) \\
+Force must be linearly proportional to displacement: $F_{net} = -cx$ \\
+Leads to:
+\begin{align*}
+    x &= A \cos(\omega t + \phi) \\
+    v &= -v_{max} \sin(\omega t + \phi) \\
+    v_{max} &= \omega A \\
+    a &= -\omega^2 A \cos(\omega t + \phi) \\
+    a_{max} &= \omega^2 A \\
+    a &= -\omega^2 x
+\end{align*}
+
+\subsection{Restoring Torques}
+For small rotational displacements, $\tau = - \kappa (\vartheta - \vartheta_0)$, which can be represented as $\vartheta = \vartheta_0 + \vartheta_{max} \sin(\omega t + \phi_i)$, and $\omega = \sqrt{\frac{\kappa}{I}}$
+
+\subsection{Simple Pendulum}
+When $\sin \theta \cong \theta$, $\odv[order=2]{\theta}{t}=-\frac{g}{L}\sin\theta \approx -\frac{g}{L}\theta$. Thus, $\omega = \sqrt{\frac{g}{L}} \Rightarrow T = \frac{2 \pi}{\omega} = 2 \pi \sqrt{\frac{L}{g}}$, and position given by $\theta(t) = \theta_0 \cos(\omega t + \phi)$
+
+\subsection{Physical Pendulum}
+To find the period:
+\begin{enumerate}
+    \item Consider the \textit{torque} due to gravity
+    \item Write $\tau(\theta) = I \alpha = I\odv[order=2]{\theta}{t}$
+    \item SHM if $\tau$ is proportional to $-\theta$
+\end{enumerate}
+
+\subsection{Waves}
+For all travelling waves: Energy is transferred over a distance, but matter is not transferred.
+
+\subsubsection{Snapshot Graph vs History Graph}
+Snapshot Graph: Picture of [the whole] wave at an instant in time (displacement vs position) \\
+History Graph: Wave's displacement with time at a single point (single ``plane'') (displacement vs time) \\
+Two are mirror images of each other if the wave travels right (same orientation if left)
+
+\subsubsection{Travelling Wave}
+$y = f(x-ct)$: travels to the right \\
+$y = f(x+ct)$: travels to the left \\
+
+\subsubsection{Harmonic Waves}
+$$
+\psi(x, t) = A \sin(kx \mp \omega t)
+$$
+In radians \\
+\begin{Figure}
+\includegraphics[width=\linewidth]{wave-graphs.png}
+\end{Figure}
+\begin{tabulary}{\linewidth}{@{}LL@{}} \toprule
+Definition & Variable \\ \midrule
+Amplitude & $A$ \\
+Period & $T$ \\
+Frequency & $f = \frac{1}{T} = c/\lambda$ \\
+Angular Frequency & $\omega = 2 \pi f = 2 \pi / T$ \\
+Wavelength & $\lambda$ \\
+Wave Number & $k = 2 \pi / \lambda$ \\
+Wave speed & $c = f \lambda = \frac{\omega}{k}$ \\ \bottomrule
+\end{tabulary}
+
+\subsubsection{Wave Speeds}
+
+Transverse Velocity:
+$$v_y = \odv{y}{t}|_{x=constant} = -A \omega \cos(kx - \omega t + \phi_i)$$ \\
+Transverse Acceleration:
+$$a_y = \odv{v_y}{t}|_{x=constant} = -A \omega^2 \sin(kx - \omega t + \phi_i)$$ \\
+(these are the velocity/acceleration of a stationary point vertically)
+
+The speed of a wave \textbf{increases with increasing tension}, and \textbf{decreases with increasing mass per unit length}.
+
+$$c = \sqrt{\frac{T}{\mu}}$$ \\
+where $T$ is the tension in string and $\mu$ is linear density $\mu = \frac{m}{l}\left[\si{\kilo\gram\per\metre}\right]$
+
+\subsubsection{Wave Direction}
+If $kx$ and $\omega t$ have opposite signs, the wave travels to the right, and if they have the same sign, the wave travels to the left.
+
+\subsubsection{Wave Superposition}
+You know constructive and destructive interference. Nodes are points that remain stationary (don't move up and down) in a medium
+
+Interference: Through path length difference (sources in phase), $\Delta r = |r_2 - r_1| = \left(\frac{\lambda}{2 \pi}\right) \phi$. \\
+When $\Delta r = n \lambda, n = 0, 1, ...$, constructive interference occurs. \\
+When $\Delta r = (n \lambda) / 2, n = 1, 3, 5, ...$, destructive interference occurs.
+
+Nodes (destructive interference) occur at $kx=n\pi$, where n is a whole number.
+Antinodes (constructive interference) occur at $kx = n(\pi/2)$, where $n$ is an odd whole number.
+
+\subsubsection{Waves at Boundaries}
+Fixed / heavier string ($\mu_2 > \mu_1$): Reflected pulse is inverted. \\
+Loose / lighter string ($\mu_2 < \mu_1$): Reflected pulse is reversed but not inverted. \\
+Amplitude is unchanged for a fully fixed/loose end, otherwise part of the pulse is transmitted. \\
+
+\subsubsection{Standing Waves}
+Two sine waves with same amplitude, angular frequency, and wave number, moving in opposite directions.
+$D_y = [2A \sin kx] \cos \omega t$
+
+$L=n \frac{\lambda_n}{2}$, $\lambda_n = \frac{2L}{n}$, $n = 1, 2, 3, 4, ...$
+
+$f_1 = \frac{v}{2L}$, $f_n = n f_1, n = 1, 2, 3, ...$
+
+\subsubsection{Interference of Wavefronts}
+Phase difference between waves is
+$$
+\Delta \phi = 2 \pi \frac{\Delta x}{\lambda} + \Delta \phi_0
+$$
+\begin{multicols}{2}
+    \textbf{Constructive interference} \\
+    $\Delta \phi = 2n\pi$ \\
+    For identical sources, $\Delta x = n\lambda$ \\
+    \columnbreak
+    \textbf{Destructive interference} \\
+    $\Delta \phi = (2n+1)\pi$ \\
+    For identical sources, $\Delta x = (n+\frac{1}{2})\lambda$ \\
+\end{multicols}
+where $n = 0, 1, 2, 3, 4, ...$
+
+\subsubsection{Double Slit \& Diffraction Grating}
+\begin{tabular}{@{}ll@{}}\toprule
+Variable & Description \\ \midrule
+d & distance between slits / grating lines \\
+$\theta$ & angle from central axis \\
+L & distance from slits to screen \\
+y & distance from central maximum \\
+\bottomrule
+\end{tabular}
+
+Bright: $d \sin \theta = m \lambda$, $y = L \tan \theta \approx \pm m \frac{\lambda L}{d}$ (small $\theta$), $m=0, 1, 2, ...$ \\
+Dark (double slit only): $y \approx \pm (n-\frac{1}{2})\frac{\lambda L}{d}$ (small $\theta$), $n = 1, 2, ...$
+
+\section{Labs}
+\begin{multicols}{2}
+
+\subsection{Uncertainty}
+\subsubsection{Standard uncertainty}
+Let $z$ be the result of the calculation: \\
+Sum/difference: $s_z=\sqrt{s_x^2+s_y^2}$ \\
+Product/quotient: $\frac{s_z}{|z|} = \sqrt{\left(\frac{s_x}{x}\right)^2+\left(\frac{s_y}{y}\right)^2}$ \\
+Multiply by constant: $s_z = |c|s_x$ \\
+Function: $s_z = \left|\frac{df}{dx}\right| s_x$
+
+\subsubsection{Accuracy of Meters}
+Percent - $x\%$ of the reading \\
+Number - $x \times$ least significant figure showing
+
+\subsection{Circuits}
+$$R_s = \sum_i R_i$$
+$$\frac{1}{R_p} = \sum_i \frac{1}{R_i}$$
+In a parallel circuit, volts are same, amps are split. \\
+In a series circuit, volts are split, amps are same. \\
+Wire voltmeter in parallel, and ammeter in series.
+
+\subsubsection{Bridge circuits}
+\begin{center}
+    \includegraphics[width=0.7\linewidth]{bridge.png} \\
+\end{center}
+$$X = R \frac{R_A}{R_B} \text{ when } V = 0$$
+
+\subsubsection{Notes about meters}
+An ammeter has some resistance, so wiring it in series lowers the current slightly. More sensitive (lower) ranges have more resistance, so the effect is larger.
+Similarly, a voltmeter will cause a voltage drop, which can become apparent when working with resistors with high resistances.
+\end{multicols}
+
+\end{multicols*}
+
+\end{document}

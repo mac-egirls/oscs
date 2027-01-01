@@ -28,6 +28,14 @@ export const departments: Department[] = [
 
 export const courses: Course[] = [
   {
+    dir: "COMPSCI-1XC3",
+    code: "COMPSCI 1XC3",
+    name: "Development Basics",
+    sheets: [
+      { label: "Final", pdf: "1xc3-final" },
+    ],
+  },
+  {
     dir: "COMPSCI-2C03",
     code: "COMPSCI 2C03",
     name: "Data Structures & Algorithms",
@@ -138,11 +146,27 @@ export const courses: Course[] = [
     ],
   },
   {
+    dir: "MATH-1ZB3",
+    code: "MATH 1ZB3",
+    name: "Engineering Mathematics II-A",
+    sheets: [
+      { label: "Final", pdf: "math-1zb3-final" },
+    ],
+  },
+  {
     dir: "MATH-2Z03",
     code: "MATH 2Z03",
     name: "Engineering Mathematics III",
     sheets: [
       { label: "Final", pdf: "math-2z03-final" },
+    ],
+  },
+  {
+    dir: "PHYSICS-1CC3",
+    code: "PHYSICS 1CC3",
+    name: "Modern Physics for the Chemical & Physical Sciences",
+    sheets: [
+      { label: "Final", pdf: "physics-1cc3-final" },
     ],
   },
   {
