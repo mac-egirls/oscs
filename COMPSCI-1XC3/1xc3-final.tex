@@ -428,8 +428,8 @@ num1 -gt num2
 num1 -ge num2
 
 # str file and bool ops
-$str1 = $str2
-$str1 != $str2
+$str1 = "$str2" # unquoted right side is a pattern
+$str1 != "$str2"
 -r file # file exists and is readable
 -w file # file exists and is writable
 -d file # file is directory
@@ -495,8 +495,8 @@ Perl-style (eg \texttt{grep -P}); lazy, passive groups and \textbackslash d don'
     \textbackslash S & Non-white space \\
     \textbackslash d & Digit character \\
     \textbackslash D & Non-digit character \\
-    \textbackslash w & Word \\
-    \textbackslash W & Non-word (eg punctuation, spaces) \\
+    \textbackslash w & Word character (letter, digit, underscore) \\
+    \textbackslash W & Non-word character (eg punctuation, spaces) \\
     \bottomrule
 \end{tabulary}
 
