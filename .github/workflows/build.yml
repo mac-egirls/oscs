@@ -49,11 +49,25 @@ jobs:
         id: sheets
         run: echo "stale=$(scripts/build-pdfs.sh --count-stale)" | tee -a "$GITHUB_OUTPUT"
 
-      - name: Install TeX Live
+      # The install action refreshes its cache whenever CTAN changes, which is most days.
+      # Keep one install until tl_packages changes. GitHub drops it after 7 unused days.
+      - name: Restore TeX Live
+        id: texlive
         if: steps.sheets.outputs.stale != '0'
+        uses: actions/cache@v6
+        with:
+          path: ~/texlive
+          key: tl-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('tl_packages') }}
+
+      - name: Install TeX Live
+        if: steps.sheets.outputs.stale != '0' && steps.texlive.outputs.cache-hit != 'true'
         uses: zauguin/install-texlive@v4
         with:
           package_file: tl_packages
+          cache: false
+
+      - name: Add TeX Live to PATH
+        run: echo "$HOME/texlive/bin/x86_64-linux" >> "$GITHUB_PATH"
 
       # npm mostly waits on the network, so install while LaTeX uses the CPU.
       - name: Compile cheat sheets and install site dependencies
