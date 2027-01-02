@@ -40,8 +40,8 @@ PDFs are served at `/pdfs/<course-dir>/<pdf-name>.pdf`. The `dir` field on a `Co
 2. Register it in `site/src/data/courses.ts` — add to `courses` array (and `departments` if new department). The `dir` field must match the directory name; `pdf` is the filename without `.pdf`.
 3. Run `node scripts/check-courses.mjs` (Node 22.18+) — CI fails if the `.tex` files and `courses.ts` disagree.
 
-**Modal viewer** (`site/src/layouts/Layout.astro`):
-A single `<dialog id="pdf-modal">` handles all sheets. Buttons with `data-pdf-url` trigger it. When open, `overflow: hidden` is set on `<body>` and restored via the dialog's `close` event (fires for button, backdrop click, and Escape).
+**Modal viewer** (`site/src/components/PdfModal.astro`):
+A single `<dialog id="pdf-modal">` handles all sheets. Buttons with `data-pdf-url` trigger it. When open, `overflow: hidden` is set on `<body>`. The dialog's `close` event restores it and unloads the PDF (fires for button, backdrop click, and Escape).
 
 ## Key files
 
